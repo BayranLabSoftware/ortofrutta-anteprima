@@ -4,7 +4,9 @@ const MAGAZZINO = [41.9013,12.4037];
 
 function montaMappa(id, colore, unica){
   if (!window.L) return;
-  const m = L.map(id,{scrollWheelZoom:false});
+  // sul telefono la mappa non "ruba" il dito: si scorre la pagina, si sposta la mappa con due dita
+  const tocco = matchMedia("(pointer:coarse)").matches;
+  const m = L.map(id,{scrollWheelZoom:false, dragging:!tocco, tap:false, touchZoom:true});
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri",maxZoom:16}).addTo(m);
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,opacity:.7}).addTo(m);
   const off = d => d==="left"?[-8,0]:d==="right"?[8,0]:d==="top"?[0,-8]:[0,8];

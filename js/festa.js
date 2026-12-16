@@ -478,7 +478,16 @@ if (svg){
   applica(attiva);
   // ricalcola le posizioni quando i caratteri sono caricati e quando cambia la misura dello schermo
   if (document.fonts) document.fonts.ready.then(() => applica(attiva));
-  let attesa; addEventListener("resize", () => { clearTimeout(attesa); attesa = setTimeout(() => applica(attiva), 250); });
+  // ricalcola solo se cambia davvero qualcosa: la larghezza della finestra (non l'altezza, che sul
+  // telefono cambia a ogni comparsa della barra degli indirizzi) o l'ingombro dei testi del titolo
+  let attesa, largo = innerWidth;
+  const ricalcola = () => { clearTimeout(attesa); attesa = setTimeout(() => applica(attiva), 200); };
+  addEventListener("resize", () => { if (innerWidth !== largo){ largo = innerWidth; ricalcola(); } });
+  const titolo = document.querySelector(".titolo");
+  if (titolo && "ResizeObserver" in window){
+    let alto = 0;
+    new ResizeObserver(([e]) => { const h = Math.round(e.contentRect.height); if (alto && h !== alto) ricalcola(); alto = h; }).observe(titolo);
+  }
 }
 
 // pulsanti di prova (solo nell'anteprima)

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="vendor/fonts.css?v=202612161241">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161249">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
@@ -328,6 +328,43 @@ footer a[data-preferenze]{cursor:pointer}
 @media (min-width:901px){.alba{min-height:max(min(92vh,860px),min(55vw,1060px))}}
 @media (max-width:900px){.alba{min-height:1280px}}
 @media (max-width:560px){.fiducia{gap:4px 16px;font-size:14px;margin-top:12px}.fiducia .esteso{display:none}.occhiello{font-size:12px;letter-spacing:.1em}}
+
+/* ===== Telefono (solo sotto i 900/560 px: il computer non cambia) ===== */
+@media (max-width:900px){
+  /* barra fissa: compare solo quando i pulsanti della prima schermata non si vedono più */
+  .barra{transition:transform .25s ease,opacity .25s ease}
+  .barra.via{transform:translateY(140%);opacity:0;pointer-events:none}
+}
+@media (max-width:560px){
+  /* marchi: tutti visibili in una griglia, niente scorrimento di lato */
+  .loghi{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;margin:18px 0 0!important;padding:0!important;overflow:visible}
+  .loghi div{height:54px;padding:6px;border-radius:10px}
+  .loghi img{max-height:38px;max-width:100%}
+  /* recapiti: quattro riquadri compatti, telefono ed email facili da toccare */
+  .recapiti{grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .recapiti li{display:block;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:#fff}
+  .recapiti b{display:block;font-size:12px;padding:0 0 2px}
+  .recapiti a,.recapiti span{font-size:15px;line-height:1.35;word-break:break-word}
+  .recapiti li:nth-child(n+3){grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .recapiti li:nth-child(n+3) b{padding:0;flex:none}
+  .recapiti li:nth-child(n+3) a,.recapiti li:nth-child(n+3) span{text-align:right}
+  .contatti .modulo{padding:20px 16px}
+  .modulo textarea{min-height:100px}
+  /* campi brevi a coppie per accorciare il modulo */
+  .campi{grid-template-columns:1fr 1fr!important;gap:12px 10px}
+  .modulo label{font-size:13px}
+  .modulo input,.modulo select,.modulo textarea{padding:10px 12px;min-height:46px}
+  /* piede: una colonna, collegamenti più grandi da toccare */
+  footer .sep{display:none}
+  footer .fax{display:block}
+  footer .fax + br{display:none}
+  footer{padding-bottom:130px!important}
+  footer p a{display:inline-block;padding:5px 0}
+  footer .fondo{flex-direction:column;gap:6px}
+  footer .fondo a{display:inline-block;padding:6px 2px}
+  .faq summary{padding:4px 0}
+}
+@media (max-width:359px){.campi{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -561,7 +598,7 @@ footer a[data-preferenze]{cursor:pointer}
 <footer class="band" id="piede"><div class="in">
   <div><a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a></div>
   <div><h4>Dove siamo</h4><p>Via dei Casali di Acquafredda 21<br>00166 Roma<br><a href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7">Apri la mappa</a></p></div>
-  <div><h4>Ufficio</h4><p>Lunedì – sabato, 7:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a> · Fax 06 6152 9675<br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p><p class="social">Seguiteci su <a href="https://www.facebook.com/CioCentroIngrossoOrtofrutta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>Facebook</a></p></div>
+  <div><h4>Ufficio</h4><p>Lunedì – sabato, 7:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a><span class="sep"> · </span><span class="fax">Fax 06 6152 9675</span><br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p><p class="social">Seguiteci su <a href="https://www.facebook.com/CioCentroIngrossoOrtofrutta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>Facebook</a></p></div>
   <div class="fondo"><span>© 2026 C.I.O. Centro Ingrosso Ortofrutta di Diego Venditti · P.IVA 12160881004</span><span>Privacy · <a href="cookie.html">Cookie</a> · <a href="#" data-preferenze>Preferenze</a> · <span title="Agretti: foto di Josef Schlaghecken, CC BY-SA 4.0, via Wikimedia Commons. Altre foto: Unsplash, Pexels, archivio C.I.O.">Crediti foto</span></span></div>
 </div></footer>
 
@@ -571,15 +608,28 @@ footer a[data-preferenze]{cursor:pointer}
 </div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="vendor/leaflet.js?v=202612161241"></script>
-<script src="js/prodotti.js?v=202612161241"></script>
-<script src="js/comune.js?v=202612161241"></script>
-<script src="js/listino.js?v=202612161241"></script>
-<script src="js/festa.js?v=202612161241"></script>
+<script src="vendor/leaflet.js?v=202612161249"></script>
+<script src="js/prodotti.js?v=202612161249"></script>
+<script src="js/comune.js?v=202612161249"></script>
+<script src="js/listino.js?v=202612161249"></script>
+<script src="js/festa.js?v=202612161249"></script>
 <script>{
   const t = document.querySelector(".testata"), b = t.querySelector(".menu-btn");
   b.addEventListener("click", () => { const a = t.classList.toggle("aperta"); b.setAttribute("aria-expanded", a); });
   t.querySelectorAll("nav a").forEach(l => l.addEventListener("click", () => { t.classList.remove("aperta"); b.setAttribute("aria-expanded", false); }));
+}</script>
+<script>{
+  // barra fissa del telefono: nascosta finché si vedono i pulsanti della prima schermata,
+  // mentre si scrive nel modulo e mentre è aperto l'avviso dei cookie
+  const barra = document.querySelector(".barra"), azioni = document.querySelector(".titolo .azioni"), cookie = document.getElementById("cookie");
+  let suAzioni = true, scrivendo = false;
+  const aggiorna = () => barra.classList.toggle("via", suAzioni || scrivendo || (cookie && !cookie.hidden));
+  if (barra && azioni && "IntersectionObserver" in window)
+    new IntersectionObserver(([e]) => { suAzioni = e.isIntersecting; aggiorna(); }).observe(azioni);
+  document.addEventListener("focusin", e => { if (e.target.matches("input,textarea,select")){ scrivendo = true; aggiorna(); } });
+  document.addEventListener("focusout", () => { scrivendo = false; setTimeout(aggiorna, 50); });
+  if (cookie) new MutationObserver(aggiorna).observe(cookie, {attributes: true, attributeFilter: ["hidden"]});
+  aggiorna();
 }</script>
 <script>{ montaListinoGrande("listino-box"); spiaUfficio("spia"); avviaConsenso(() => montaMappa("mappa","#E0452B",true)); }</script>
 <script>{

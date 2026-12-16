@@ -326,7 +326,8 @@ const STILE = `
 .festa-demo b{color:#F8C99A;font:600 13px "Instrument Sans",sans-serif;align-self:center;padding:0 6px;white-space:nowrap;flex:none}
 .festa-demo button{font:600 13px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;min-height:36px}
 .festa-demo button.on{background:#F8C99A;color:#2A2545}
-@media (max-width:900px){.festa-demo{bottom:84px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:94vw}.festa-demo button{flex:none}.titolo .festa-pill{font-size:14px;padding:8px 14px}}
+.cookie:not([hidden]) ~ .festa-demo{bottom:130px}
+@media (max-width:900px){.cookie:not([hidden]) ~ .festa-demo{bottom:300px}.festa-demo{bottom:84px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:94vw}.festa-demo button{flex:none}.titolo .festa-pill{font-size:14px;padding:8px 14px}}
 @media (prefers-reduced-motion:reduce){.fiocco,.lucina,.scoppio,.cuore,.svolazza,.fluttua,.dondola,.volo-befana,.brilla-lento{animation:none!important}.scoppio{opacity:1}}
 `;
 

@@ -317,11 +317,13 @@ const LAMPIONI = (S, pende) => {
   const sottoTesata = vb(0, testata.bottom + 34).y, sottoTesti = vb(0, (spia || sp).bottom).y;
   const tettoFurgone = S ? 672 : 598, base = 766;
   // 1) a destra del titolo
-  let a = Math.max(testoDestra, S ? 0 : 960), b = visR;
-  if (b - a >= 260){ const t = Math.max(sottoTesata + 10, 150); const sag = Math.min(36, (b - a)*.09);
+  // i due lampioni stanno al centro dello spazio libero, non contro il bordo
+  const centra = (l, r, quota, max) => { const w = Math.min((r - l)*quota, max), c = (l + r)/2; return [c - w/2, c + w/2]; };
+  let [a, b] = centra(testoDestra, visR, .66, 340);
+  if (b - a >= 240){ const t = Math.max(sottoTesata + 10, 150); const sag = Math.min(36, (b - a)*.09);
     if (t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag}; }
   // 2) sotto i testi, sopra il furgone
-  a = visL; b = visR;
+  [a, b] = centra(visL, visR, .86, 9999);
   const t = sottoTesti + 15, sag = 7;   // la pallina in cima al lampione sta 13 sopra "top"
   if (b - a >= 200 && t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag};
   return null;

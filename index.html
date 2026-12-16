@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C.I.O. Centro Ingrosso Ortofrutta · Roma</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--crema);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02}
+h2{font-size:clamp(38px,4.6vw,60px)}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.chiaro{background:var(--crema);color:var(--ink)}
+.wa{background:#25D366;color:#0B2E17}
+.scuro{background:var(--ink);color:var(--crema)}
+
+/* apertura: scena dell'alba */
+.alba{position:relative;min-height:min(92vh,860px);color:#fff;overflow:hidden;background:var(--notte)}
+.alba svg.scena{position:absolute;inset:0;width:100%;height:100%}
+.testata{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo span.tondo{width:56px;height:56px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none}
+.logo img{width:40px}
+.logo b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1;display:block}
+.logo small{font-size:13px;opacity:.8;white-space:nowrap}
+nav{display:flex;gap:26px;font-weight:500;white-space:nowrap}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1}
+.titolo{position:relative;z-index:2;padding:6vh max(5vw,16px) 0;max-width:820px}
+.titolo h1{font-size:clamp(50px,6.4vw,96px)}
+.titolo h1 i{color:var(--pesca)}
+.titolo p{font-size:20px;opacity:.9;margin:20px 0 30px;max-width:26em}
+.azioni{display:flex;gap:12px;flex-wrap:wrap}
+.spia{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:15px;opacity:.9}
+.spia::before{content:"";width:10px;height:10px;border-radius:50%;background:#B8A7C4}
+.spia.aperto::before{background:#7BE39B;box-shadow:0 0 0 4px rgba(123,227,155,.3)}
+
+/* la giornata */
+.giornata{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.giornata::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--notte),var(--rosa) 45%,var(--pesca) 70%,#FFE3A8)}
+.giornata .ora{padding-right:26px;position:relative}
+.giornata .ora i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:4px solid var(--crema);box-shadow:0 0 0 2px var(--ink);margin-bottom:16px;position:relative;color:#fff}
+.giornata .ora i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.giornata .ora:nth-child(3) i,.giornata .ora:nth-child(4) i{color:var(--ink)}
+.giornata .ora:nth-child(1) i{background:var(--notte)}.giornata .ora:nth-child(2) i{background:var(--rosa)}.giornata .ora:nth-child(3) i{background:var(--pesca)}.giornata .ora:nth-child(4) i{background:#FFE3A8}
+.giornata .ora small{font-weight:700;font-size:14px;color:var(--pomodoro)}
+.giornata .ora b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;display:block;line-height:1.1;margin:2px 0 6px}
+.giornata .ora p{color:var(--soft);font-size:16px}
+.testa{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.testa p{color:var(--soft);max-width:30em}
+
+/* clienti */
+.clienti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.cliente{background:#fff;border-radius:22px;padding:26px;box-shadow:0 1px 0 var(--linea)}
+.cliente svg{width:44px;height:44px;stroke:var(--pomodoro);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.cliente b{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;display:block;line-height:1.1;margin-bottom:4px}
+.cliente p{color:var(--soft);font-size:15.5px}
+
+/* storia su prugna */
+.storia{background:var(--prugna);color:var(--crema)}
+.storia .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.storia h2 i{color:var(--pesca)}
+.storia p.lead{font-size:19px;opacity:.88;margin:18px 0 28px}
+.tempi{list-style:none;border-left:2px solid rgba(248,201,154,.4);padding-left:26px}
+.tempi li{position:relative;padding-bottom:26px}
+.tempi li::before{content:"";position:absolute;left:-35px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--prugna);border:3px solid var(--pesca)}
+.tempi small{font-weight:700;color:var(--pesca);font-size:14px}
+.tempi b{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;display:block;line-height:1.1}
+.tempi p{opacity:.85;font-size:16px}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.coppia img{aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%;border-radius:200px 200px 18px 18px}
+.coppia figure:last-child{margin-top:60px}
+.coppia figcaption{padding-top:12px;font-family:"Instrument Serif",serif;font-size:26px;line-height:1.1}
+.coppia figcaption span{display:block;font:500 14px "Instrument Sans";opacity:.75}
+.frase{grid-column:1/-1;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(30px,3.4vw,46px);line-height:1.2;text-align:center;max-width:24em;margin:20px auto 0;color:var(--pesca)}
+
+/* listino */
+.listino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
+.stag{background:#fff;border-radius:22px;padding:22px}
+.stag h3{font-size:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.stag h3 span{font:700 12px "Instrument Sans";background:var(--pomodoro);color:#fff;padding:4px 10px;border-radius:999px}
+.stag.ora{background:var(--ink);color:var(--crema)}
+.stag ul{list-style:none}
+.stag li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--linea);font-weight:500;font-size:16px}
+.stag.ora li{border-color:rgba(255,246,238,.15)}
+.stag li{padding:6px 0}
+.stag li img,.stag li .tondo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;transition:transform .25s}
+.stag li .tondo{background-image:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),radial-gradient(circle at 70% 75%,rgba(0,0,0,.22),rgba(0,0,0,0) 55%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.stag li:hover img{transform:scale(2.3);position:relative;z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.stag.sempre{grid-column:1/-1}
+.stag.sempre ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+.stag h3 small{font:600 14px "Instrument Sans";opacity:.6}
+.loghi{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:50px}
+.loghi div{background:#fff;border-radius:16px;height:90px;display:grid;place-items:center;padding:12px}
+.loghi img{max-height:60px;object-fit:contain}
+
+/* consegna */
+.consegna .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.consegna p{color:var(--soft);margin:18px 0 24px;font-size:18px}
+.quartieri{display:flex;flex-wrap:wrap;gap:10px}
+.quartieri span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+#mappa{height:600px;border-radius:26px;z-index:1}
+.leaflet-tooltip.zona{background:var(--ink);border:0;box-shadow:0 4px 14px rgba(0,0,0,.2);font:600 12px "Instrument Sans";color:#fff;border-radius:999px;padding:3px 9px}
+.leaflet-tooltip.zona::before{display:none}
+.nota{font-size:13px;color:var(--soft);margin-top:10px}
+
+/* domande */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--linea);padding:22px 0}
+.faq summary{font-family:"Instrument Serif",serif;font-size:30px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;line-height:1.15}
+.faq summary::after{content:"+";font:400 30px "Instrument Sans";color:var(--pomodoro);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);margin-top:10px;font-style:italic}
+
+.skyline{display:block;width:100%;height:120px;margin-top:20px}
+footer{background:var(--notte);color:var(--crema)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer h4{font-weight:700;font-size:15px;color:var(--pesca);margin-bottom:8px}
+footer p{opacity:.85}
+footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);padding-top:20px;font-size:14px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.barra{display:none}
+
+@media (max-width:900px){
+  nav{display:none}
+  .alba{min-height:1000px}
+  .titolo{padding-top:2vh}
+  .giornata{grid-template-columns:1fr;gap:22px}
+  .giornata::before{left:15px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--notte),var(--rosa) 45%,var(--pesca) 70%,#FFE3A8)}
+  .giornata .ora{padding:0 0 0 54px}
+  .giornata .ora i{position:absolute;left:0;top:0;margin:0}
+  .clienti,.listino{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .loghi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .storia .in,.consegna .in{grid-template-columns:1fr;gap:40px}
+  #mappa{height:400px}
+  footer .in{grid-template-columns:1fr}
+  .barra{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:50}
+  .barra .btn{box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  footer{padding-bottom:100px}
+}
+@media (max-width:520px){.clienti,.listino{grid-template-columns:1fr}.stag.sempre ul{grid-template-columns:1fr 1fr}}
+@keyframes sorge{from{transform:translateY(70px)}}
+@keyframes brilla{50%{opacity:.15}}
+@keyframes vento{to{transform:translateX(90px)}}
+@keyframes volo{from{transform:translateX(-900px)}to{transform:translateX(900px)}}
+.sole{animation:sorge 6s cubic-bezier(.2,.7,.3,1) both}
+.stella{animation:brilla 3.5s ease-in-out infinite}
+.nuvole{animation:vento 50s ease-in-out infinite alternate}
+.uccelli{animation:volo 38s linear infinite}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="alba">
+  <svg class="scena" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26264A"/><stop offset=".42" stop-color="#4E4170"/><stop offset=".68" stop-color="#C9727A"/><stop offset=".84" stop-color="#F2A37A"/><stop offset="1" stop-color="#F8C99A"/></linearGradient>
+      <radialGradient id="alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="furgone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BFD0"/><stop offset=".85" stop-color="#F4ECE6"/><stop offset="1" stop-color="#FFE7C8"/></linearGradient>
+      <linearGradient id="carrozzeria" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1E2"/><stop offset=".4" stop-color="#ECE2EA"/><stop offset="1" stop-color="#A99DB8"/></linearGradient>
+      <linearGradient id="tetto" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7CC"/><stop offset="1" stop-color="#CFC4D8"/></linearGradient>
+      <linearGradient id="vetro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBC79C"/><stop offset=".55" stop-color="#C9727A"/><stop offset="1" stop-color="#3A2F55"/></linearGradient>
+      <radialGradient id="cerchio" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#F2EDF5"/><stop offset="1" stop-color="#7E7592"/></radialGradient>
+      <linearGradient id="fascio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF2C4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF2C4" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ombra-terra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140F22" stop-opacity=".65"/><stop offset="1" stop-color="#140F22" stop-opacity="0"/></linearGradient>
+      <radialGradient id="g-arancia" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#FFD592"/><stop offset=".45" stop-color="#F59A23"/><stop offset="1" stop-color="#B85A0C"/></radialGradient>
+      <radialGradient id="g-mela" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#FF9A80"/><stop offset=".45" stop-color="#D7321F"/><stop offset="1" stop-color="#6E120A"/></radialGradient>
+      <radialGradient id="g-limone" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#FFF4B0"/><stop offset=".5" stop-color="#F4CC2C"/><stop offset="1" stop-color="#A9780A"/></radialGradient>
+      <linearGradient id="doga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9995A"/><stop offset="1" stop-color="#A0612C"/></linearGradient>
+    </defs>
+    <rect width="1440" height="860" fill="url(#cielo)"/>
+    <g id="stelle"></g>
+    <g class="sole"><circle cx="770" cy="610" r="300" fill="url(#alone)"/><circle cx="770" cy="610" r="88" fill="#FFF0C8"/><circle cx="770" cy="610" r="88" fill="none" stroke="#FFE3A8" stroke-width="6" opacity=".7"/></g>
+    <g class="nuvole" fill="#F2A9A0" opacity=".55">
+      <path d="M140 470 q20 -26 52 -14 q18 -24 50 -8 q30 -6 36 22 H140Z"/>
+      <path d="M980 430 q16 -22 44 -12 q16 -20 44 -6 q26 -4 30 18 H980Z"/>
+      <path d="M1180 520 q22 -28 56 -16 q20 -26 54 -8 q32 -6 38 24 H1180Z" opacity=".7"/>
+    </g>
+    <g class="uccelli" fill="none" stroke="#3A2F55" stroke-width="2.2" stroke-linecap="round">
+      <path d="M760 360 q7 -7 14 0 q7 -7 14 0"/><path d="M800 338 q6 -6 12 0 q6 -6 12 0"/><path d="M786 384 q5 -5 10 0 q5 -5 10 0"/>
+    </g>
+    <!-- Roma lontana: cupola di San Pietro, palazzi, pini -->
+    <g fill="#B77484" opacity=".85">
+      <rect x="0" y="690" width="1440" height="170"/>
+      <path d="M60 690 V650 H120 V630 H170 V690Z M200 690 V640 H260 V690Z M600 690 V655 H660 V640 H720 V690Z M760 690 V660 H830 V690Z M1260 690 V645 H1320 V630 H1380 V690Z"/>
+      <path d="M330 690 V610 H350 V590 H470 V610 H490 V690Z"/>
+      <path d="M362 592 Q362 500 410 488 Q458 500 458 592Z"/>
+      <rect x="402" y="462" width="16" height="28"/><path d="M398 464 Q410 446 422 464Z"/><rect x="408" y="436" width="4" height="12"/>
+      <rect x="300" y="640" width="30" height="50"/><rect x="490" y="640" width="30" height="50"/>
+    </g>
+    <g fill="#9C5E73">
+      <path d="M540 690 V640 h4 V690Z"/><ellipse cx="542" cy="630" rx="46" ry="14"/>
+      <path d="M574 690 V650 h4 V690Z"/><ellipse cx="576" cy="642" rx="34" ry="11"/>
+      <path d="M880 690 V632 h5 V690Z"/><ellipse cx="882" cy="622" rx="54" ry="16"/>
+      <path d="M190 690 V636 h4 V690Z"/><ellipse cx="192" cy="628" rx="40" ry="12"/>
+    </g>
+    <!-- mercato: capannoni con tetti a dente di sega -->
+    <g fill="#6B4466">
+      <path d="M560 760 V700 L620 672 V700 L680 672 V700 L740 672 V700 L800 672 V700 L860 672 V700 L920 672 V700 L980 672 V760Z"/>
+      <rect x="560" y="700" width="420" height="60"/>
+    </g>
+    <g fill="#4E3352"><rect x="590" y="718" width="70" height="42"/><rect x="690" y="718" width="70" height="42"/><rect x="790" y="718" width="70" height="42"/><rect x="890" y="718" width="70" height="42"/></g>
+    <g fill="#FFD9A0" opacity=".8"><rect x="600" y="726" width="50" height="6"/><rect x="700" y="726" width="50" height="6"/></g>
+    <!-- terreno -->
+    <path d="M0 760 H1440 V860 H0Z" fill="#2B2340"/>
+    <path d="M0 760 H1440 V768 H0Z" fill="#3C2F52"/>
+    <!-- furgone frigo delle consegne, luce dal sole a sinistra -->
+    <g id="camion" transform="translate(1000 616) scale(1.1)">
+      <path d="M8 160 H360 L560 152 L520 140 L8 148Z" fill="url(#ombra-terra)"/>
+      <path d="M350 100 L600 60 L600 160 L350 114Z" fill="url(#fascio)"/>
+      <rect x="0" y="0" width="236" height="134" rx="6" fill="url(#carrozzeria)"/>
+      <rect x="0" y="0" width="236" height="9" rx="4" fill="url(#tetto)"/>
+      <path d="M82 8 V128 M160 8 V128" stroke="#7D7092" stroke-opacity=".18" stroke-width="2"/>
+      <path d="M8 8 V128" stroke="#5E5274" stroke-opacity=".35" stroke-width="2"/>
+      <rect x="1" y="3" width="3.5" height="128" rx="1.5" fill="#FFE0BC" opacity=".9"/>
+      <rect x="182" y="-16" width="50" height="18" rx="4" fill="#D9D0E0"/>
+      <rect x="182" y="-16" width="4" height="18" rx="2" fill="#FFE7CC"/>
+      <path d="M192 -10 H226 M192 -4 H226" stroke="#8E86A0" stroke-width="2"/>
+      <rect x="0" y="104" width="236" height="10" fill="#2F6B3B"/>
+      <rect x="0" y="114" width="236" height="3" fill="#E0452B"/>
+      <circle cx="56" cy="54" r="34" fill="#FFF8F0"/>
+      <circle cx="56" cy="54" r="34" fill="none" stroke="#2F6B3B" stroke-width="2"/>
+      <image href="img/logo.png" x="29" y="34" width="54" height="38"/>
+      <text x="102" y="58" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#2F6B3B">C.I.O.</text>
+      <text x="104" y="76" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600" fill="#2F6B3B">Centro Ingrosso Ortofrutta</text>
+      <text x="104" y="93" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#5E5274">06 6152 1522</text>
+      <rect x="0" y="130" width="352" height="12" rx="4" fill="#2B2340"/>
+      <path d="M240 26 H300 Q314 26 321 38 L340 76 Q350 80 352 92 L354 128 Q354 134 348 134 H240Z" fill="url(#carrozzeria)"/>
+      <path d="M240 26 H300 Q312 26 318 34 H240Z" fill="#FFE7CC" opacity=".7"/>
+      <path d="M252 38 H298 Q306 38 311 46 L328 78 H252Z" fill="url(#vetro)"/>
+      <path d="M262 41 H276 L258 74 H252 V52Z" fill="#fff" opacity=".22"/>
+      <path d="M252 38 H298 Q306 38 311 46 L328 78 H252Z" fill="none" stroke="#2B2340" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M246 32 V130" stroke="#5E5274" stroke-opacity=".35" stroke-width="2"/>
+      <rect x="258" y="88" width="16" height="4" rx="2" fill="#5E5274"/>
+      <path d="M326 60 L336 56 L338 80 L330 82Z" fill="#2B2340"/>
+      <rect x="240" y="104" width="114" height="6" fill="#2F6B3B"/>
+      <rect x="341" y="94" width="12" height="13" rx="3" fill="#FFF2C4"/>
+      <rect x="338" y="116" width="22" height="13" rx="3" fill="#2B2340"/>
+      <g id="ruote"></g>
+    </g>
+    <!-- cassette: disegnate dallo script in fondo alla pagina -->
+    <g id="cassette"></g>
+  </svg>
+
+  <div class="testata">
+    <a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a>
+    <nav><a href="#giornata">La nostra giornata</a><a href="#storia">Chi siamo</a><a href="#listino">Listino</a><a href="#consegna">Consegna</a></nav>
+  </div>
+  <div class="titolo">
+    <h1>Quando Roma si sveglia, la frutta <i>migliore</i> l'abbiamo già scelta.</h1>
+    <p>Siamo un ingrosso di famiglia, alla seconda generazione. Ogni mattina selezioniamo il meglio del mercato e lo portiamo nel vostro negozio, gratis.</p>
+    <div class="azioni">
+      <a class="btn chiaro" href="tel:+390661521522">Chiama 06 6152 1522</a>
+      <a class="btn wa" href="#" data-wa>WhatsApp</a>
+    </div>
+    <p class="spia" id="spia"></p>
+  </div>
+</header>
+
+<section class="band" id="giornata"><div class="in">
+  <div class="testa"><h2>La nostra giornata</h2><p>Ordinare è semplice: una telefonata o un messaggio, e al resto pensiamo noi.</p></div>
+  <div class="giornata">
+    <div class="ora"><i><svg viewBox="0 0 24 24"><path d="M15 4a8 8 0 1 0 5 12A7 7 0 0 1 15 4z"/></svg></i><small>Prima dell'alba</small><b>Al mercato</b><p>Scegliamo la merce cassetta per cassetta.</p></div>
+    <div class="ora"><i><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></i><small>Dalle 6:00</small><b>L'ufficio risponde</b><p>Chiamate o scrivete su WhatsApp: concordiamo prodotti, quantità e orario.</p></div>
+    <div class="ora"><i><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></i><small>In mattinata</small><b>Ve lo portiamo</b><p>Consegna gratuita nel vostro negozio, in 10 zone di Roma.</p></div>
+    <div class="ora"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><small>Fino alle 15:00</small><b>Sempre a disposizione</b><p>L'ufficio resta aperto per qualsiasi richiesta.</p></div>
+  </div>
+  <div class="clienti">
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M6 18h36l-3 8H9z"/><path d="M10 26v14h28V26"/><path d="M6 18l5-10h26l5 10"/><path d="M20 40v-8h8v8"/></svg><b>Rivenditori</b><p>Fruttivendoli e negozi: merce fresca ogni giorno per il vostro banco.</p></div>
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M4 16 8 8h32l4 8"/><path d="M4 16q5 6 10 0 5 6 10 0 5 6 10 0 5 6 10 0"/><path d="M8 20v20M40 20v20M6 40h36"/><path d="M14 32h20"/></svg><b>Banchisti di mercato</b><p>Il punto d'incontro tra mercato e distributore.</p></div>
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M8 34a16 16 0 0 1 32 0z"/><path d="M4 38h40"/><path d="M24 14v4"/><circle cx="24" cy="12" r="2"/></svg><b>Catering</b><p>Forniture puntuali per eventi e servizi.</p></div>
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M14 6v14a4 4 0 0 0 8 0V6"/><path d="M18 6v36"/><path d="M34 42V6c-5 3-7 9-7 16h7"/></svg><b>Ristorazione</b><p>I prodotti della tradizione romana per la vostra cucina.</p></div>
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M6 22 24 8l18 14"/><path d="M10 19v21h28V19"/><path d="M24 22v10M19 27h10"/></svg><b>Case di cura</b><p>Frutta e verdura di qualità, con regolarità.</p></div>
+    <div class="cliente"><svg viewBox="0 0 48 48"><path d="M24 4v8M20 8h8"/><path d="M12 22l12-10 12 10"/><path d="M14 20v20h20V20"/><path d="M21 40v-8a3 3 0 0 1 6 0v8"/></svg><b>Enti religiosi</b><p>Forniture per comunità e mense.</p></div>
+  </div>
+</div></section>
+
+<section class="band storia" id="storia"><div class="in">
+  <div>
+    <h2>Dal padre <i>ai figli</i></h2>
+    <p class="lead">Siamo Ylenia e Diego. Portiamo avanti il lavoro che ha iniziato nostro padre, con la stessa passione e la stessa attenzione alla merce.</p>
+    <ol class="tempi">
+      <li><small>Anno da inserire</small><b>L'inizio</b><p>Nostro padre apre il Centro Ingrosso Ortofrutta.</p></li>
+      <li><small>Anno da inserire</small><b>La seconda generazione</b><p>Ylenia e Diego prendono le redini dell'azienda.</p></li>
+      <li><small>Oggi</small><b>Ogni mattina al mercato</b><p>Prodotti locali e grandi marchi, consegnati gratis in 10 zone di Roma.</p></li>
+    </ol>
+  </div>
+  <div class="coppia">
+    <figure><img src="img/ylenia.jpg" alt="Ylenia Venditti"><figcaption>Ylenia Venditti<span>Amministrazione</span></figcaption></figure>
+    <figure><img src="img/diego.jpg" alt="Diego Venditti"><figcaption>Diego Venditti<span>Merce e clienti</span></figcaption></figure>
+  </div>
+  <p class="frase">«Dal lavoro dei nostri clienti, unito al nostro, dipende la gioia delle persone a tavola.»</p>
+</div></section>
+
+<section class="band" id="listino"><div class="in">
+  <div class="testa"><h2>Il listino delle stagioni</h2><p>Cosa trovate da noi nei diversi periodi dell'anno, oltre ai grandi marchi. Per la merce di oggi, chiamateci.</p></div>
+  <div class="listino" id="listino-box"></div>
+  <div class="loghi"><div><img src="img/marchio-melinda.png" alt="Melinda"></div><div><img src="img/marchio-zespri.jpg" alt="Zespri"></div><div><img src="img/marchio-chiquita.png" alt="Chiquita"></div><div><img src="img/marchio-forcina.png" alt="La Timida"></div><div><img src="img/marchio-noceto.png" alt="Il Noceto"></div><div><img src="img/marchio-ilpo.png" alt="ILPO"></div><div><img src="img/marchio-sole.png" alt="Sole di Sicilia"></div></div>
+</div></section>
+
+<section class="band consegna" id="consegna" style="padding-top:0"><div class="in">
+  <div>
+    <h2>Consegna gratuita in 10 zone</h2>
+    <p>Partiamo dal magazzino di Acquafredda e arriviamo nei quartieri di Roma nord-ovest e all'EUR. Chiamate l'ufficio per concordare il giorno e l'orario.</p>
+    <div class="quartieri"><span>Aurelio – Boccea</span><span>Primavalle</span><span>Cassia</span><span>Balduina</span><span>Trionfale</span><span>Prati</span><span>Parioli</span><span>Fleming</span><span>Flaminio</span><span>EUR</span></div>
+  </div>
+  <div><div id="mappa"></div><p class="nota">Zone indicative.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="faq">
+  <h2 style="margin-bottom:20px">Prima di ordinare</h2>
+  <details open><summary>C'è un ordine minimo?</summary><p>Risposta da scrivere con voi.</p></details>
+  <details><summary>Entro che ora chiamo per avere la merce in giornata?</summary><p>Risposta da scrivere con voi.</p></details>
+  <details><summary>Consegnate anche fuori da queste zone?</summary><p>Risposta da scrivere con voi.</p></details>
+  <details><summary>Posso passare a ritirare di persona?</summary><p>Risposta da scrivere con voi.</p></details>
+</div></section>
+
+<svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="#26264A" d="M0 120 V96 H60 V84 H120 V96 H180 V74 H230 V96 H300 V88 H330 V66 H350 V56 Q350 22 400 16 Q450 22 450 56 V66 H470 V88 H500 V96 H560 V80 H600 V96 H700 V86 H760 V96 H820 V70 H860 V96 H980 V82 H1040 V96 H1100 V76 H1150 V96 H1240 V84 H1300 V96 H1440 V120Z"/>
+  <rect x="395" y="2" width="10" height="16" fill="#26264A"/><path d="M392 4 Q400 -6 408 4Z" fill="#26264A"/>
+  <g fill="#26264A"><rect x="640" y="62" width="4" height="34"/><ellipse cx="642" cy="58" rx="40" ry="11"/><rect x="920" y="56" width="4" height="40"/><ellipse cx="922" cy="50" rx="48" ry="13"/><rect x="1180" y="66" width="4" height="30"/><ellipse cx="1182" cy="60" rx="34" ry="10"/><rect x="120" y="60" width="4" height="36"/><ellipse cx="122" cy="54" rx="38" ry="11"/></g>
+</svg>
+<footer class="band" id="contatti"><div class="in">
+  <div><a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a></div>
+  <div><h4>Dove siamo</h4><p>Via dei Casali di Acquafredda 21<br>00166 Roma<br><a href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7">Apri la mappa</a></p></div>
+  <div><h4>Ufficio</h4><p>Lunedì – venerdì, 6:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a><br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p></div>
+  <div class="fondo"><span>© 2026 C.I.O. Centro Ingrosso Ortofrutta di Diego Venditti · P.IVA da inserire</span><span>Privacy · Cookie · <span title="Agretti: foto di Josef Schlaghecken, CC BY-SA 4.0, via Wikimedia Commons. Altre foto: Unsplash, Pexels, archivio C.I.O.">Crediti foto</span></span></div>
+</div></footer>
+
+<div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/prodotti.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/listino.js"></script>
+<script>{ montaListinoGrande("listino-box"); spiaUfficio("spia"); montaMappa("mappa","#E0452B",true); }</script>
+<script>{
+const NS = "http://www.w3.org/2000/svg";
+function frutto(t,cx,cy,r,i){
+  let f = "";
+  if (t==="limone"){
+    const a = i%2 ? 14 : -14;
+    f += `<g transform="rotate(${a} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${r*1.18}" ry="${r*.86}" fill="url(#g-limone)"/><ellipse cx="${cx+r*1.18}" cy="${cy}" rx="3" ry="2.4" fill="#C9970F"/></g>`;
+  } else {
+    f += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g-${t})"/>`;
+    if (t==="arancia") f += `<circle cx="${cx+r*.2}" cy="${cy-r*.1}" r="1.6" fill="#9A4A08" opacity=".5"/>`;
+    if (t==="mela"){
+      f += `<path d="M${cx} ${cy-r*.75} q1 -6 4 -9" stroke="#5B3A1E" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (i%3===0) f += `<path d="M${cx+3} ${cy-r-3} q10 -8 18 -2 q-9 7 -18 2z" fill="#4E9A45"/>`;
+    }
+  }
+  f += `<ellipse cx="${cx-r*.38}" cy="${cy-r*.42}" rx="${r*.26}" ry="${r*.17}" fill="#fff" opacity=".5"/>`;
+  return f;
+}
+function cassetta(x,y,t,sc){
+  const w=150,h=74,r=13.5;
+  let g = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+  g += `<ellipse cx="${w*.8}" cy="${h+2}" rx="${w*.62}" ry="7" fill="#140F22" opacity=".5"/>`;
+  g += `<path d="M0 0 L9 -11 H${w-9} L${w} 0Z" fill="#5A3418"/>`;
+  for (let i=0;i<6;i++) g += frutto(t, 15+i*24, -9, r, i);
+  for (let i=0;i<5;i++) g += frutto(t, 27+i*24, -2, r, i+1);
+  g += `<rect x="0" y="0" width="${w}" height="${h}" fill="#3E220F"/>`;
+  const sh = (h-10)/3;
+  for (let i=0;i<3;i++){
+    const yy = i*(sh+5);
+    g += `<rect x="0" y="${yy}" width="${w}" height="${sh}" fill="url(#doga)"/><rect x="0" y="${yy}" width="${w}" height="1.6" fill="#F3C690" opacity=".8"/>`;
+    g += `<path d="M20 ${yy+sh*.5} q30 -3 60 1 M90 ${yy+sh*.35} q20 2 40 -1" stroke="#8E5423" stroke-opacity=".35" stroke-width="1" fill="none"/>`;
+  }
+  g += `<rect x="0" y="0" width="12" height="${h}" fill="#E7B47A"/><rect x="${w-12}" y="0" width="12" height="${h}" fill="#83491F"/>`;
+  [10,37,64].forEach(n=>{ g += `<circle cx="6" cy="${n}" r="1.6" fill="#6E3F1F"/><circle cx="${w-6}" cy="${n}" r="1.6" fill="#4A2810"/>`; });
+  g += `<rect x="${w/2-27}" y="${sh+5+2}" width="54" height="${sh-4}" rx="2" fill="#FBF1DC"/>`;
+  g += `<text x="${w/2}" y="${sh+5+sh-6}" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="15" fill="#2F6B3B">C.I.O.</text>`;
+  g += `<rect x="${w/2-27}" y="${sh+5+2}" width="54" height="2.5" fill="#E0452B"/>`;
+  return g + `</g>`;
+}
+const furgone = document.getElementById("camion"), cass = document.getElementById("cassette");
+const stretto = matchMedia("(max-width:900px)");
+function disponi(){
+  if (stretto.matches){
+    furgone.setAttribute("transform","translate(660 682) scale(.6)");
+    cass.innerHTML = cassetta(566,700,"limone",.72) + cassetta(552,728,"arancia",.85);
+  } else {
+    furgone.setAttribute("transform","translate(1000 616) scale(1.1)");
+    cass.innerHTML = cassetta(688,676,"limone",1.15) + cassetta(576,700,"arancia",1.3) + cassetta(788,700,"mela",1.3);
+  }
+}
+disponi(); stretto.addEventListener("change", disponi);
+// stelle
+let st = "";
+for (let i=0;i<46;i++){
+  const x = (i*317)%1440, y = 20 + ((i*131)%300), r = i%5===0 ? 2 : 1.2;
+  st += `<circle class="stella" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${(.4 + (i%4)*.15).toFixed(2)}" style="animation-delay:${(i%7)*.5}s"/>`;
+}
+document.getElementById("stelle").innerHTML = st;
+const ruota = cx => `<path d="M${cx-34} 136 A34 34 0 0 1 ${cx+34} 136Z" fill="#2B2340"/><circle cx="${cx}" cy="136" r="26" fill="#17131F"/><circle cx="${cx}" cy="136" r="15" fill="url(#cerchio)"/>${[0,72,144,216,288].map(a=>`<circle cx="${cx+9*Math.cos(a*Math.PI/180)}" cy="${136+9*Math.sin(a*Math.PI/180)}" r="1.8" fill="#5E5274"/>`).join("")}<circle cx="${cx}" cy="136" r="4.5" fill="#5E5274"/><path d="M${cx-24} 126 A26 26 0 0 1 ${cx-8} 111" stroke="#F6B98E" stroke-width="3" fill="none" opacity=".85"/>`;
+document.getElementById("ruote").innerHTML = ruota(62) + ruota(296);
+}</script>
+</body>
+</html>

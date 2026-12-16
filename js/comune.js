@@ -59,3 +59,46 @@ function avviaConsenso(caricaMappa){
     const p = e.target.closest("[data-preferenze]"); if (p){ e.preventDefault(); if (banner) banner.hidden = false; }
   });
 }
+
+// Modulo contatti. Finché non c'è un servizio di invio (INVIO_MODULO vuoto) il messaggio
+// si apre già scritto nel programma di posta di chi scrive, indirizzato a EMAIL_AZIENDA.
+// Per l'invio diretto dal sito: mettere qui l'indirizzo del servizio (es. Web3Forms o Formspree).
+const EMAIL_AZIENDA = "info@ortofruttaroma.it";
+const INVIO_MODULO = "";
+function montaModulo(){
+  const f = document.getElementById("modulo"); if (!f) return;
+  const esito = document.getElementById("modulo-esito");
+  const dici = (t, cls) => { esito.textContent = t; esito.className = "esito " + (cls || ""); };
+  f.addEventListener("input", e => e.target.classList.remove("errato"));
+  f.privacy.addEventListener("change", () => f.privacy.closest("label").classList.remove("errato"));
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (f.sito.value) return;                          // compilato solo dai programmi automatici
+    let primo = null;
+    const segna = (campo, sbagliato) => { campo.classList.toggle("errato", sbagliato); if (sbagliato && !primo) primo = campo; };
+    segna(f.nome, !f.nome.value.trim());
+    segna(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()));
+    segna(f.messaggio, f.messaggio.value.trim().length < 5);
+    f.privacy.closest("label").classList.toggle("errato", !f.privacy.checked);
+    if (primo){ dici("Controllate i campi segnati in rosso.", "no"); primo.focus(); return; }
+    if (!f.privacy.checked){ dici("Serve il consenso per potervi rispondere.", "no"); return; }
+    const d = {nome: f.nome.value.trim(), attivita: f.attivita.value.trim(), telefono: f.telefono.value.trim(),
+               email: f.email.value.trim(), motivo: f.motivo.value, messaggio: f.messaggio.value.trim()};
+    if (!INVIO_MODULO){
+      const corpo = `${d.messaggio}\n\n—\nNome: ${d.nome}` + (d.attivita ? `\nAttività: ${d.attivita}` : "") +
+                    (d.telefono ? `\nTelefono: ${d.telefono}` : "") + `\nEmail: ${d.email}`;
+      location.href = `mailto:${EMAIL_AZIENDA}?subject=${encodeURIComponent(d.motivo + " – dal sito")}&body=${encodeURIComponent(corpo)}`;
+      dici("Si è aperto il vostro programma di posta con il messaggio già scritto: premete Invia lì.", "ok");
+      return;
+    }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; dici("Invio in corso…");
+    try {
+      const r = await fetch(INVIO_MODULO, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+                                          body: JSON.stringify({...d, _subject: d.motivo + " – dal sito"})});
+      if (!r.ok) throw 0;
+      f.reset(); dici("Grazie! Messaggio inviato, vi rispondiamo al più presto.", "ok");
+    } catch { dici(`Invio non riuscito. Scriveteci a ${EMAIL_AZIENDA} o chiamate lo 06 6152 1522.`, "no"); }
+    btn.disabled = false;
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montaModulo); else montaModulo();

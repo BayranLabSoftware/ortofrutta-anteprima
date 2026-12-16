@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="vendor/fonts.css?v=202612161211">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161214">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
@@ -127,6 +127,34 @@ nav a:hover{opacity:1}
 .faq p{color:var(--soft);margin-top:10px;font-style:italic}
 
 .skyline{display:block;width:100%;height:120px;margin-top:20px}
+/* contatti */
+.contatti .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contatti h2{margin-bottom:14px}
+.contatti-testo>p{color:var(--soft);max-width:440px}
+.recapiti{list-style:none;margin-top:26px;display:grid;gap:14px}
+.recapiti li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.recapiti b{font-size:14px;color:var(--soft);font-weight:600;padding-top:2px}
+.recapiti a{color:var(--ink);font-weight:600;text-decoration:none}
+.recapiti a:hover{color:var(--pomodoro)}
+.modulo{background:#fff;border-radius:28px;padding:clamp(22px,3vw,38px);box-shadow:0 20px 50px rgba(42,37,69,.08)}
+.campi{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.modulo label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.modulo .largo{grid-column:1/-1}
+.modulo input,.modulo select,.modulo textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--crema);border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;width:100%;min-height:50px}
+.modulo textarea{resize:vertical;min-height:120px}
+.modulo input:focus,.modulo select:focus,.modulo textarea:focus{outline:none;border-color:var(--rosa);box-shadow:0 0 0 3px rgba(233,138,107,.2)}
+.modulo .errato{border-color:var(--pomodoro)!important}
+.modulo .trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.modulo .consenso{display:flex;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400;color:var(--soft);margin-top:18px;font-size:14px;line-height:1.45}
+.modulo .consenso input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px;accent-color:var(--verde)}
+.modulo .consenso.errato span{color:var(--pomodoro)}
+.invio{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.invio .btn{border:0;cursor:pointer;font-family:inherit}
+.esito{font-size:15px;color:var(--soft)}
+.esito.ok{color:var(--verde);font-weight:600}
+.esito.no{color:var(--pomodoro)}
+@media (max-width:900px){.contatti .in{grid-template-columns:1fr}}
+@media (max-width:560px){.campi{grid-template-columns:1fr}.recapiti li{grid-template-columns:96px 1fr}.invio .btn{width:100%}}
 footer{background:var(--notte);color:var(--crema)}
 footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
 footer h4{font-weight:700;font-size:15px;color:var(--pesca);margin-bottom:8px}
@@ -369,7 +397,7 @@ footer a[data-preferenze]{cursor:pointer}
   <div class="testata">
     <a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a>
     <button class="menu-btn" type="button" aria-label="Apri il menu" aria-expanded="false"><span></span></button>
-    <nav><a href="#giornata">La nostra giornata</a><a href="#storia">Chi siamo</a><a href="#recensioni">Dicono di noi</a><a href="#listino">Listino</a><a href="#consegna">Consegna</a></nav>
+    <nav><a href="#giornata">La nostra giornata</a><a href="#storia">Chi siamo</a><a href="#recensioni">Dicono di noi</a><a href="#listino">Listino</a><a href="#consegna">Consegna</a><a href="#contatti">Contatti</a></nav>
   </div>
   <div class="titolo">
     <p class="festa-pill" id="festa-pill" hidden></p>
@@ -458,12 +486,38 @@ footer a[data-preferenze]{cursor:pointer}
   <details><summary>Posso passare a ritirare di persona?</summary><p>Risposta da scrivere con voi.</p></details>
 </div></section>
 
+<section class="band contatti" id="contatti"><div class="in">
+  <div class="contatti-testo">
+    <h2>Scriveteci</h2>
+    <p>Volete diventare clienti, chiedere un prezzo o un prodotto che non trovate nel listino? Lasciateci un messaggio: vi rispondiamo entro il giorno lavorativo successivo.</p>
+    <ul class="recapiti">
+      <li><b>Telefono</b><a href="tel:+390661521522">06 6152 1522</a></li>
+      <li><b>Email</b><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></li>
+      <li><b>Ufficio</b><span>Lunedì – sabato, 7:00 – 15:00</span></li>
+      <li><b>Magazzino</b><span>Via dei Casali di Acquafredda 21, Roma</span></li>
+    </ul>
+  </div>
+  <form class="modulo" id="modulo" novalidate>
+    <div class="campi">
+      <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+      <label>Attività o negozio<input name="attivita" autocomplete="organization" placeholder="Facoltativo"></label>
+      <label>Telefono<input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="largo">Motivo<select name="motivo"><option>Vorrei diventare cliente</option><option>Richiesta di prezzi o prodotti</option><option>Informazioni sulle consegne</option><option>Altro</option></select></label>
+      <label class="largo">Messaggio<textarea name="messaggio" rows="5" required></textarea></label>
+      <label class="trappola" aria-hidden="true">Non compilare<input name="sito" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'informativa privacy e acconsento all'uso dei miei dati per ricevere una risposta.</span></label>
+    <div class="invio"><button class="btn scuro" type="submit">Invia il messaggio</button><p class="esito" id="modulo-esito" role="status" aria-live="polite"></p></div>
+  </form>
+</div></section>
+
 <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <path fill="#26264A" d="M0 120 V96 H60 V84 H120 V96 H180 V74 H230 V96 H300 V88 H330 V66 H350 V56 Q350 22 400 16 Q450 22 450 56 V66 H470 V88 H500 V96 H560 V80 H600 V96 H700 V86 H760 V96 H820 V70 H860 V96 H980 V82 H1040 V96 H1100 V76 H1150 V96 H1240 V84 H1300 V96 H1440 V120Z"/>
   <rect x="395" y="2" width="10" height="16" fill="#26264A"/><path d="M392 4 Q400 -6 408 4Z" fill="#26264A"/>
   <g fill="#26264A"><rect x="640" y="62" width="4" height="34"/><ellipse cx="642" cy="58" rx="40" ry="11"/><rect x="920" y="56" width="4" height="40"/><ellipse cx="922" cy="50" rx="48" ry="13"/><rect x="1180" y="66" width="4" height="30"/><ellipse cx="1182" cy="60" rx="34" ry="10"/><rect x="120" y="60" width="4" height="36"/><ellipse cx="122" cy="54" rx="38" ry="11"/></g>
 </svg>
-<footer class="band" id="contatti"><div class="in">
+<footer class="band" id="piede"><div class="in">
   <div><a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a></div>
   <div><h4>Dove siamo</h4><p>Via dei Casali di Acquafredda 21<br>00166 Roma<br><a href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7">Apri la mappa</a></p></div>
   <div><h4>Ufficio</h4><p>Lunedì – sabato, 7:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a><br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p></div>
@@ -476,11 +530,11 @@ footer a[data-preferenze]{cursor:pointer}
 </div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="vendor/leaflet.js?v=202612161211"></script>
-<script src="js/prodotti.js?v=202612161211"></script>
-<script src="js/comune.js?v=202612161211"></script>
-<script src="js/listino.js?v=202612161211"></script>
-<script src="js/festa.js?v=202612161211"></script>
+<script src="vendor/leaflet.js?v=202612161214"></script>
+<script src="js/prodotti.js?v=202612161214"></script>
+<script src="js/comune.js?v=202612161214"></script>
+<script src="js/listino.js?v=202612161214"></script>
+<script src="js/festa.js?v=202612161214"></script>
 <script>{
   const t = document.querySelector(".testata"), b = t.querySelector(".menu-btn");
   b.addEventListener("click", () => { const a = t.classList.toggle("aperta"); b.setAttribute("aria-expanded", a); });

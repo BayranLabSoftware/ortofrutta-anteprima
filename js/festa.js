@@ -251,7 +251,7 @@ const SUL_FURGONE = {
     <path d="M240 24 Q270 16 302 22 L304 30 Q270 24 240 30Z" fill="#F4F7FF"/>
     <path d="M6 12 Q34 26 62 12 Q90 26 118 12 Q146 26 174 12 Q202 26 230 12" stroke="#2F7D3F" stroke-width="8" fill="none" stroke-linecap="round"/>
     ${[20,48,76,104,132,160,188,216].map((x,i)=>lampadina(x, 22+(i%2)*2, ["#FF4D4D","#FFD54A","#4DD2FF","#7CFF6B"][i%4], 3.6, (i%4)*.4)).join("")}
-    <g transform="translate(300 96)"><circle r="17" fill="none" stroke="#2F7D3F" stroke-width="9"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${f1(17*Math.cos(a*Math.PI/180))}" cy="${f1(17*Math.sin(a*Math.PI/180))}" r="2.6" fill="${a%90?"#D2202F":"#F4C430"}"/>`).join("")}<path d="M-9 14 l9 -6 l9 6 l-4 12 l-5 -6 l-5 6Z" fill="#D2202F"/></g>
+    <image href="img/feste/ghirlanda.png" x="273" y="72" width="50" height="49.4"/>
     <path d="M268 26 q-6 -20 -18 -26 M262 12 q-12 -2 -16 -10 M282 26 q2 -22 16 -30 M288 10 q10 -4 14 -14" stroke="#7A4A24" stroke-width="4.5" fill="none" stroke-linecap="round"/>
     <circle cx="356" cy="104" r="16" fill="#FF3B3B" opacity=".25"/><circle cx="356" cy="104" r="8" fill="url(#fx-rosso)"/>`,
   befana: `<path d="M332 82 v14" stroke="#2A2340" stroke-width="2"/><path d="M320 96 h24 v26 q0 12 -14 12 h-14 q-9 0 -9 -9 q0 -7 9 -7 h4Z" fill="#B0303A"/><rect x="318" y="93" width="28" height="9" rx="3" fill="#fff"/>
@@ -261,43 +261,71 @@ const SUL_FURGONE = {
   repubblica: `<path d="M226 -16 V-62" stroke="#6B4423" stroke-width="3"/><rect x="226" y="-62" width="12" height="22" fill="#2E8B57"/><rect x="238" y="-62" width="12" height="22" fill="#fff"/><rect x="250" y="-62" width="12" height="22" fill="#D9342B"/>`,
 };
 
+// ---------- illustrazioni (Pixabay, licenza libera) ----------
+const DIM = { // larghezza × altezza delle immagini pulite
+  "albero":[650,700],"ghirlanda":[700,692],"calza":[368,700],"befana":[700,620],
+  "fuochi-1":[700,700],"fuochi-2":[700,638],"fuochi-3":[700,692],"fuochi-4":[700,699],"fuochi-5":[658,700],
+  "zucca-1":[700,670],"zucca-2":[700,617],"pasqua-1":[700,668],"pasqua-2":[574,700],"uovo-1":[526,700],"uovo-2":[700,403],
+  "maschera-1":[700,359],"maschera-2":[700,359],"maschera-3":[700,333],"maschera-4":[631,700],
+  "ombrellone-1":[501,700],"ombrellone-2":[700,486],"ombrellone-3":[700,640],
+  "anguria-1":[700,643],"anguria-2":[700,669],"anguria-3":[700,695],"anguria-4":[700,556]};
+// x = centro, y = base (piedi), l = larghezza in unità della scena
+const ill = (nome, x, y, l, cls = "", extra = "") => {
+  const [w, h] = DIM[nome], a = l*h/w;
+  return `<image href="img/feste/${nome}.png" x="${f1(x-l/2)}" y="${f1(y-a)}" width="${l}" height="${f1(a)}" ${cls ? `class="${cls}"` : ""} ${extra}/>`;
+};
+const ombra = (x, y, l) => `<ellipse cx="${x+l*.08}" cy="${y}" rx="${l*.46}" ry="${Math.max(6, l*.06)}" fill="#0E0A1C" opacity=".35"/>`;
+const fuochiImg = S => [["fuochi-1",300,330,260],["fuochi-2",680,250,230],["fuochi-3",1000,330,260],["fuochi-4",1240,300,240],["fuochi-5",120,420,200],["fuochi-1",860,500,180],["fuochi-3",470,520,170]]
+  .filter((f, i) => !S || [1,2,5].includes(i))
+  .map(([n, x, y, l], i) => `<g class="scoppio" style="transform-origin:${x}px ${y - l/2}px;animation-delay:${f1(i*.6)}s">${ill(n, x, y, l)}</g>`).join("");
+const calzeImg = () => { let p = "M0 34", b = ""; const w = 1440/6;
+  for (let i = 0; i < 6; i++){ const a = i*w; p += ` Q${a+w/2} 104 ${a+w} 34`; }
+  for (let i = 0; i < 16; i++){ const x = 45 + i*90, t = (x % w)/w, y = 34 + 2*(1-t)*t*70*2;
+    b += `<g class="dondola" style="transform-origin:${x}px ${f1(y)}px;animation-delay:${(i%4)*.3}s"><path d="M${x} ${f1(y)} v6" stroke="#1A1529" stroke-width="2"/>${ill("calza", x, y+66, 32, "", `transform="rotate(${i%2?8:-8} ${x} ${f1(y)})"`)}</g>`; }
+  return `<path d="${p}" stroke="#1A1529" stroke-width="2" fill="none"/>${b}`; };
+
 // ---------- composizione ----------
 function compone(id){
   const S = stretto();
   const d = {dietro:"", terra:"", davanti:"", furgone: SUL_FURGONE[id] || ""};
   const posto = S ? null : 522;          // spazio libero a sinistra delle cassette, solo su schermo largo
-  const albX = S ? 612 : 704, albH = S ? 205 : 235;
+  const dietroX = S ? 612 : 704;         // dietro le cassette
   switch (id){
     case "natale":
       d.dietro = neveSuiTetti() + filo(0, 1440, 6, 5, 36, ["#FF4D4D","#FFD54A","#4DD2FF","#7CFF6B","#FF9AE0"], 6) + neve(90, 2, 5);
-      d.terra = mantoNevoso() + abete(albX, 770, albH);
-      d.davanti = neve(40, 3, 6.5) + (posto ? abete(posto, 806, 150) : ""); break;
+      d.terra = mantoNevoso() + ill("albero", dietroX, 778, S ? 230 : 280);
+      d.davanti = neve(40, 3, 6.5) + (posto ? ombra(posto, 808, 170) + ill("albero", posto, 812, 170) : ""); break;
     case "capodanno":
-      d.dietro = fuochi(["#FFD54A","#FF7AA2","#FFFFFF","#7FE0FF","#B6FF7A"], 9) + (S ? "" : annoInCielo()) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
+      d.dietro = fuochiImg(S) + (S ? "" : annoInCielo()) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
       d.davanti = coriandoli(30); break;
     case "sanpietro":
-      d.dietro = fuochi(["#FFD54A","#FFFFFF","#FF5A5A","#FFE7A0"], 9) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF"], 5); break;
+      d.dietro = fuochiImg(S) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF"], 5); break;
     case "befana":
-      d.dietro = neveSuiTetti() + befana(S ? 1.15 : 1.55) + calze() + neve(50, 2, 4.5);
+      d.dietro = neveSuiTetti() + calzeImg() + `<g class="volo-befana">${ill("befana", 260, 380, S ? 300 : 400)}</g>` + neve(50, 2, 4.5);
       d.terra = mantoNevoso(); break;
     case "carnevale":
-      d.dietro = stelleFilanti() + coriandoli(80);
-      d.davanti = coriandoli(35) + (posto ? maschera(500, 700, 1.1) : ""); break;
+      d.dietro = stelleFilanti() + coriandoli(80)
+        + `<g class="fluttua">${ill("maschera-1", 1180, 300, 230)}</g><g class="fluttua" style="animation-delay:-1.5s">${ill("maschera-3", 300, 260, 220)}</g>`
+        + (S ? "" : `<g class="fluttua" style="animation-delay:-2.5s">${ill("maschera-2", 980, 470, 170)}</g>`);
+      d.davanti = coriandoli(35) + (S ? ill("maschera-4", 880, 800, 90) : ombra(500, 806, 150) + ill("maschera-4", 500, 812, 150)); break;
     case "sanvalentino":
       d.dietro = cuori(26) + bandierine(["#FF6F8E","#FFFFFF","#E8435F"]); break;
     case "pasqua":
       d.dietro = bandierine(["#FFD6E0","#CDEBFF","#FFF2B3","#D8F5C8","#E8D6FF"]);
       d.terra = fiori(0, 1440, 790, 30);
-      d.davanti = S ? uovoCioccolato(884, 792, .85) + cestoUova(700, 694, .8) : uovoCioccolato(522, 808, 1.3) + cestoUova(880, 690, 1); break;
+      d.davanti = S ? ill("pasqua-2", 620, 712, 120) + ill("uovo-2", 884, 800, 90)
+                    : ombra(470, 808, 160) + ill("pasqua-1", 470, 812, 170) + ill("uovo-1", 690, 712, 110) + ill("pasqua-2", 880, 704, 130) + ill("uovo-2", 575, 816, 110); break;
     case "repubblica":
       d.dietro = frecce() + bandierine(["#2E8B57","#FFFFFF","#D9342B"]) + filo(0, 1440, 6, 5, 30, ["#2E8B57","#FFFFFF","#D9342B"], 5); break;
     case "ferragosto":
-      d.terra = ombrellone(albX, 772, S ? .9 : 1.1);
-      d.davanti = posto ? mezzaAnguria(470, 800, 1) + fettaAnguria(545, 796, 1, -8) + fettaAnguria(590, 804, .8, 10) : fettaAnguria(880, 792, .8, 0); break;
+      d.terra = ill("ombrellone-3", dietroX, 776, S ? 210 : 260);
+      d.davanti = S ? ill("anguria-3", 640, 712, 95) + ill("anguria-1", 884, 800, 90)
+                    : ombra(480, 806, 190) + ill("ombrellone-1", 470, 812, 150) + ill("anguria-2", 600, 824, 110) + ill("anguria-3", 700, 708, 100) + ill("anguria-4", 890, 706, 110) + ill("anguria-1", 380, 826, 90); break;
     case "halloween":
       d.dietro = luna() + ragnatela() + [[200,150,1.6],[340,230,1.1],[520,120,1.3],[880,200,1.5],[1000,110,1.1],[1260,330,1.4],[700,300,1],[420,330,1.2]].map(([x,y,s],i)=>pipistrello(x,y,s,i*.3)).join("") + fantasma(1300, 470, 1.1) + (S ? fantasma(840, 520, .9) : "");
-      d.terra = "";
-      d.davanti = S ? zucca(620, 676, 1.1, true) + zucca(888, 786, .9, true) : zucca(880, 652, 1.5, true) + zucca(470, 790, 1.4, true) + zucca(560, 800, 1, true) + zucca(512, 812, .7, false); break;
+      d.davanti = S ? ill("zucca-1", 625, 712, 130) + ill("zucca-2", 884, 804, 90)
+                    : `<circle cx="880" cy="640" r="120" fill="#FFB347" opacity=".18"/>` + ill("zucca-1", 880, 712, 190)
+                      + ombra(500, 806, 170) + ill("zucca-2", 470, 812, 150) + ill("zucca-1", 580, 818, 110); break;
   }
   return d;
 }

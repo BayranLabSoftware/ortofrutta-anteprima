@@ -60,11 +60,13 @@ function avviaConsenso(caricaMappa){
   });
 }
 
-// Modulo contatti. Finché non c'è un servizio di invio (INVIO_MODULO vuoto) il messaggio
-// si apre già scritto nel programma di posta di chi scrive, indirizzato a EMAIL_AZIENDA.
-// Per l'invio diretto dal sito: mettere qui l'indirizzo del servizio (es. Web3Forms o Formspree).
+// Modulo contatti, inviato con Web3Forms (gratuito, 250 messaggi al mese) alla casella dell'azienda.
+// CHIAVE_MODULO = la chiave che Web3Forms manda per email a EMAIL_AZIENDA (è pubblica per natura:
+// funziona solo per spedire a quella casella). Finché è vuota, il modulo apre il programma di posta
+// di chi scrive con il messaggio già pronto.
 const EMAIL_AZIENDA = "info@ortofruttaroma.it";
-const INVIO_MODULO = "";
+const CHIAVE_MODULO = "";
+const INVIO_MODULO = "https://api.web3forms.com/submit";
 function montaModulo(){
   const f = document.getElementById("modulo"); if (!f) return;
   const esito = document.getElementById("modulo-esito");
@@ -84,7 +86,7 @@ function montaModulo(){
     if (!f.privacy.checked){ dici("Serve il consenso per potervi rispondere.", "no"); return; }
     const d = {nome: f.nome.value.trim(), attivita: f.attivita.value.trim(), telefono: f.telefono.value.trim(),
                email: f.email.value.trim(), motivo: f.motivo.value, messaggio: f.messaggio.value.trim()};
-    if (!INVIO_MODULO){
+    if (!CHIAVE_MODULO){
       const corpo = `${d.messaggio}\n\n—\nNome: ${d.nome}` + (d.attivita ? `\nAttività: ${d.attivita}` : "") +
                     (d.telefono ? `\nTelefono: ${d.telefono}` : "") + `\nEmail: ${d.email}`;
       location.href = `mailto:${EMAIL_AZIENDA}?subject=${encodeURIComponent(d.motivo + " – dal sito")}&body=${encodeURIComponent(corpo)}`;
@@ -94,8 +96,13 @@ function montaModulo(){
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true; dici("Invio in corso…");
     try {
       const r = await fetch(INVIO_MODULO, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
-                                          body: JSON.stringify({...d, _subject: d.motivo + " – dal sito"})});
-      if (!r.ok) throw 0;
+                                          body: JSON.stringify({
+        access_key: CHIAVE_MODULO, subject: `${d.motivo} – ${d.nome} dal sito`, from_name: "Sito C.I.O.",
+        replyto: d.email, botcheck: false,
+        "Nome": d.nome, "Attività": d.attivita || "—", "Telefono": d.telefono || "—", "Email": d.email,
+        "Motivo": d.motivo, "Messaggio": d.messaggio})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw 0;
       f.reset(); dici("Grazie! Messaggio inviato, vi rispondiamo al più presto.", "ok");
     } catch { dici(`Invio non riuscito. Scriveteci a ${EMAIL_AZIENDA} o chiamate lo 06 6152 1522.`, "no"); }
     btn.disabled = false;

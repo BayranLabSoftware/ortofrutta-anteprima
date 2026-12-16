@@ -59,6 +59,12 @@ const DEFS = `
 <radialGradient id="fx-alone-luna" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4C8" stop-opacity="0"/></radialGradient>
 <linearGradient id="fx-carta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7D3FF"/><stop offset=".5" stop-color="#B58BE0"/><stop offset="1" stop-color="#7C4FB8"/></linearGradient>
 <linearGradient id="fx-anguria" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B72"/><stop offset="1" stop-color="#D62E3C"/></linearGradient>
+<filter id="fx-fumo" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="fx-blu-frecce"><feColorMatrix type="matrix" values="0.12 0 0 0 0.04  0 0.3 0 0 0.12  0 0 0.62 0 0.3  0 0 0 1 0"/></filter>
+<radialGradient id="fx-oro-alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE38A" stop-opacity=".7"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>
+<linearGradient id="fx-sabbia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E2B4"/><stop offset="1" stop-color="#E2B878"/></linearGradient>
+<linearGradient id="fx-mare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8FB8"/><stop offset="1" stop-color="#5FD0DA"/></linearGradient>
+<clipPath id="fx-clip-tondo"><circle cx="0" cy="0" r="300"/></clipPath>
 <linearGradient id="fx-scia-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E8B57" stop-opacity="0"/><stop offset=".35" stop-color="#2E8B57" stop-opacity=".8"/><stop offset="1" stop-color="#2E8B57"/></linearGradient>
 <linearGradient id="fx-scia-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
 <linearGradient id="fx-scia-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9342B" stop-opacity="0"/><stop offset=".35" stop-color="#D9342B" stop-opacity=".8"/><stop offset="1" stop-color="#D9342B"/></linearGradient>`;
@@ -200,7 +206,7 @@ const zucca = (x, y, s, faccia) => `<g transform="translate(${x} ${y}) scale(${s
   <path d="M-8 -34 q2 -16 14 -20 l4 6 q-8 4 -8 14Z" fill="#4E6B2A"/><path d="M8 -46 q14 -6 22 4" stroke="#4E6B2A" stroke-width="3" fill="none"/>
   ${faccia ? `<path d="M-22 -10 l10 -14 l10 14Z M4 -10 l10 -14 l10 14Z" fill="url(#fx-fiamma)"/><path d="M-26 8 q26 22 52 0 l-8 6 l-5 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6Z" fill="url(#fx-fiamma)"/>` : ""}
 </g>`;
-const fantasma = (x, y, s) => `<g class="fluttua"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 30 V-10 Q-30 -46 0 -46 Q30 -46 30 -10 V30 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8Z" fill="#F4F0FF" opacity=".92"/><ellipse cx="-10" cy="-14" rx="5" ry="7" fill="#1A1529"/><ellipse cx="10" cy="-14" rx="5" ry="7" fill="#1A1529"/><ellipse cx="0" cy="4" rx="6" ry="8" fill="#1A1529"/></g></g>`;
+const fantasma = (x, y, s) => `<g class="fluttua"><circle cx="${x}" cy="${y-60*s}" r="${90*s}" fill="#E8E2FF" opacity=".16"/>${ill("fantasma", x, y+40*s, 110*s)}</g>`;
 
 const uovoCioccolato = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
   <ellipse cx="10" cy="4" rx="60" ry="10" fill="#0E0A1C" opacity=".3"/>
@@ -226,13 +232,17 @@ const bandierine = colori => { let p = "M560 676", b = "", k = 0;
     for (let t = .1; t < 1; t += .18){ const bx = x + 60*t, by = 676 + 2*(1-t)*t*18*2;
       b += `<path d="M${f1(bx-6)} ${f1(by)} L${f1(bx+6)} ${f1(by)} L${f1(bx)} ${f1(by+15)}Z" fill="${colori[k++%colori.length]}"/>`; } }
   return `<path d="${p}" stroke="#1A1529" stroke-width="1.5" fill="none"/>${b}`; };
-const frecce = () => {
-  const jet = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 L-26 -6 L-30 -18 L-20 -6 L-36 -4 L-36 4 L-20 6 L-30 18 L-26 6Z" fill="#2F5FA8"/><path d="M0 0 L-12 -3 L-12 3Z" fill="#E8EEF8"/></g>`;
-  return `<path d="M-80 360 C300 200 700 170 1150 214" stroke="url(#fx-scia-v)" stroke-width="22" fill="none"/>
-  <path d="M-80 388 C300 228 700 198 1150 242" stroke="url(#fx-scia-b)" stroke-width="22" fill="none"/>
-  <path d="M-80 416 C300 256 700 226 1150 270" stroke="url(#fx-scia-r)" stroke-width="22" fill="none"/>
-  ${jet(1176,216,6)}${jet(1176,244,6)}${jet(1176,272,6)}${jet(1146,188,6)}${jet(1146,300,6)}`; };
-
+const frecce = S => {
+  // pattuglia in formazione a freccia: ogni jet lascia la sua scia (verde, bianco, rosso)
+  const pos = [[1180,170,"#FFFFFF"],[1120,135,"#2E8B57"],[1120,205,"#D9342B"],[1060,100,"#2E8B57"],[1060,240,"#D9342B"]];
+  let scie = "", jet = "";
+  pos.forEach(([x, y, c], i) => {
+    const coda = x - 40;
+    scie += `<path d="M-60 ${y+130} C${x*.35} ${y+90} ${x*.65} ${y+20} ${coda} ${y+2}" stroke="${c}" stroke-width="${S?16:20}" stroke-linecap="round" fill="none" opacity=".85" filter="url(#fx-fumo)"/>`;
+    jet += ill("jet", x, y + 26, 92, "", `filter="url(#fx-blu-frecce)"`);
+  });
+  return scie + jet;
+};
 const ombrellone = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
   <ellipse cx="20" cy="4" rx="90" ry="10" fill="#0E0A1C" opacity=".3"/><path d="M0 0 V-150" stroke="#6B4423" stroke-width="5"/>
   <path d="M-96 -124 Q0 -210 96 -124Z" fill="#E0452B"/>
@@ -263,10 +273,10 @@ const SUL_FURGONE = {
 
 // ---------- illustrazioni (Pixabay, licenza libera) ----------
 const DIM = { // larghezza × altezza delle immagini pulite
-  "albero":[650,700],"ghirlanda":[700,692],"calza":[368,700],"befana":[700,620],
+  "albero":[640,700],"fantasma":[494,700],"chiavi":[550,700],"jet":[700,484],"infiorata":[700,700],"spiaggia":[700,525],"ghirlanda":[700,692],"calza":[368,700],"befana":[700,620],
   "fuochi-1":[700,700],"fuochi-2":[700,638],"fuochi-3":[700,692],"fuochi-4":[700,699],"fuochi-5":[658,700],
-  "zucca-1":[700,670],"zucca-2":[700,617],"pasqua-1":[700,668],"pasqua-2":[574,700],"uovo-1":[526,700],"uovo-2":[700,403],
-  "maschera-1":[700,359],"maschera-2":[700,359],"maschera-3":[700,333],"maschera-4":[631,700],
+  "zucca-1":[700,670],"zucca-2":[700,617],"pasqua-1":[700,668],"pasqua-2":[574,700],"uovo-1":[526,699],"uovo-2":[700,403],
+  "maschera-1":[662,350],"maschera-2":[662,350],"maschera-3":[700,333],"maschera-4":[631,700],
   "ombrellone-1":[501,700],"ombrellone-2":[700,486],"ombrellone-3":[700,640],
   "anguria-1":[700,643],"anguria-2":[700,669],"anguria-3":[700,695],"anguria-4":[700,556]};
 // x = centro, y = base (piedi), l = larghezza in unità della scena
@@ -275,6 +285,12 @@ const ill = (nome, x, y, l, cls = "", extra = "") => {
   return `<image href="img/feste/${nome}.png" x="${f1(x-l/2)}" y="${f1(y-a)}" width="${l}" height="${f1(a)}" ${cls ? `class="${cls}"` : ""} ${extra}/>`;
 };
 const ombra = (x, y, l) => `<ellipse cx="${x+l*.08}" cy="${y}" rx="${l*.46}" ry="${Math.max(6, l*.06)}" fill="#0E0A1C" opacity=".35"/>`;
+const petali = n => Array.from({length:n}, () => {
+  const x = rnd(0,1440), y = rnd(0,860), c = ["#E8435F","#FFD23F","#FF8FAE","#FFFFFF","#F07A2E"][Math.floor(rnd(0,5))], r = rnd(5,9);
+  return `<ellipse class="fiocco" cx="${x|0}" cy="${y|0}" rx="${f1(r)}" ry="${f1(r*.55)}" fill="${c}" opacity=".9" style="animation-duration:${f1(rnd(10,18))}s;animation-delay:${f1(-rnd(0,18))}s"/>`;
+}).join("");
+const infiorata = (x, y, rx) => `<g transform="translate(${x} ${y}) scale(${rx/300} ${rx/300*.26})"><g clip-path="url(#fx-clip-tondo)"><image href="img/feste/infiorata.png" x="-300" y="-300" width="600" height="600"/></g><circle r="300" fill="none" stroke="#FFF6D8" stroke-width="10" opacity=".8"/></g>`;
+const chiaviInCielo = (x, y, l) => `<g class="brilla-lento"><circle cx="${x}" cy="${y - l*.62}" r="${l*.95}" fill="url(#fx-oro-alone)"/></g>${ill("chiavi", x, y, l)}`;
 const fuochiImg = S => [["fuochi-1",300,330,260],["fuochi-2",680,250,230],["fuochi-3",1000,330,260],["fuochi-4",1240,300,240],["fuochi-5",120,420,200],["fuochi-1",860,500,180],["fuochi-3",470,520,170]]
   .filter((f, i) => !S || [1,2,5].includes(i))
   .map(([n, x, y, l], i) => `<g class="scoppio" style="transform-origin:${x}px ${y - l/2}px;animation-delay:${f1(i*.6)}s">${ill(n, x, y, l)}</g>`).join("");
@@ -299,7 +315,9 @@ function compone(id){
       d.dietro = fuochiImg(S) + (S ? "" : annoInCielo()) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
       d.davanti = coriandoli(30); break;
     case "sanpietro":
-      d.dietro = fuochiImg(S) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF"], 5); break;
+      d.dietro = bandierine(["#F4C430","#FFFFFF"]) + filo(0, 1440, 6, 5, 32, ["#F4C430","#FFFFFF","#F4C430"], 5.5)
+        + chiaviInCielo(S ? 836 : 1130, S ? 672 : 420, S ? 92 : 210) + petali(S ? 40 : 70);
+      d.terra = infiorata(S ? 690 : 560, S ? 830 : 826, S ? 230 : 330); break;
     case "befana":
       d.dietro = neveSuiTetti() + calzeImg() + `<g class="volo-befana">${ill("befana", 260, 380, S ? 300 : 400)}</g>` + neve(50, 2, 4.5);
       d.terra = mantoNevoso(); break;
@@ -316,9 +334,15 @@ function compone(id){
       d.davanti = S ? ill("pasqua-2", 620, 712, 120) + ill("uovo-2", 884, 800, 90)
                     : ombra(470, 808, 160) + ill("pasqua-1", 470, 812, 170) + ill("uovo-1", 690, 712, 110) + ill("pasqua-2", 880, 704, 130) + ill("uovo-2", 575, 816, 110); break;
     case "repubblica":
-      d.dietro = frecce() + bandierine(["#2E8B57","#FFFFFF","#D9342B"]) + filo(0, 1440, 6, 5, 30, ["#2E8B57","#FFFFFF","#D9342B"], 5); break;
+      d.dietro = frecce(S) + bandierine(["#2E8B57","#FFFFFF","#D9342B"]) + filo(0, 1440, 6, 5, 30, ["#2E8B57","#FFFFFF","#D9342B"], 5); break;
     case "ferragosto":
-      d.terra = ill("ombrellone-3", dietroX, 776, S ? 210 : 260);
+      d.terra = `<path d="M0 756 H1440 V790 H0Z" fill="url(#fx-mare)"/>
+        <path d="M0 784 Q60 774 120 784 T240 784 T360 784 T480 784 T600 784 T720 784 T840 784 T960 784 T1080 784 T1200 784 T1320 784 T1440 784 V796 H0Z" fill="#FFFFFF" opacity=".85" class="onda"/>
+        <path d="M0 790 Q360 782 720 792 T1440 788 V860 H0Z" fill="url(#fx-sabbia)"/>
+        ${[[80,818],[260,840],[640,836],[1000,846],[1320,826],[420,852]].map(([x,y],i)=>`<path d="M${x-18} ${y} q18 -6 36 0" stroke="#D9AE6E" stroke-width="2" fill="none" opacity=".7"/>`).join("")}
+        <g transform="translate(${S ? 600 : 180} ${S ? 846 : 838})"><path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3Z" fill="#F07A4A"/></g>
+        <g transform="translate(${S ? 860 : 1240} 842)"><path d="M-9 4 Q0 -14 9 4Z" fill="#F7E6D2" stroke="#D9AE6E" stroke-width="1.5"/></g>`
+        + ill("ombrellone-3", dietroX, 776, S ? 210 : 260);
       d.davanti = S ? ill("anguria-3", 640, 712, 95) + ill("anguria-1", 884, 800, 90)
                     : ombra(480, 806, 190) + ill("ombrellone-1", 470, 812, 150) + ill("anguria-2", 600, 824, 110) + ill("anguria-3", 700, 708, 100) + ill("anguria-4", 890, 706, 110) + ill("anguria-1", 380, 826, 90); break;
     case "halloween":
@@ -347,7 +371,9 @@ const STILE = `
 .dondola{animation:dondola 3s ease-in-out infinite alternate}
 @keyframes dondola{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 .volo-befana{animation:befana 24s linear infinite}
-@keyframes befana{from{transform:translate(-520px,60px)}to{transform:translate(1700px,-80px)}}
+.onda{animation:onda 3.5s ease-in-out infinite alternate}
+@keyframes onda{to{translate:-30px 3px}}
+@keyframes befana{from{transform:translate(1500px,-70px)}to{transform:translate(-700px,50px)}}
 .titolo .festa-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;max-width:none;opacity:1;padding:9px 18px;border-radius:999px;background:var(--festa,#C8202F);font-weight:700;font-size:16px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .titolo .festa-pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
 .festa-demo{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:90;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(96vw,920px);padding:8px;border-radius:18px;background:rgba(20,16,40,.85);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35)}

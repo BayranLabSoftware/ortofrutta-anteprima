@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="vendor/fonts.css?v=202612161140">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161148">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
@@ -161,6 +161,10 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
 .nuvole{animation:vento 50s ease-in-out infinite alternate}
 .uccelli{animation:volo 38s linear infinite}
 /* recensioni */
+/* testi bianchi leggibili anche sopra la neve e le decorazioni */
+.alba .titolo h1,.alba .titolo p,.alba .testata{text-shadow:0 2px 18px rgba(14,10,32,.65),0 1px 3px rgba(14,10,32,.55)}
+.alba .btn,.alba .titolo .festa-pill{text-shadow:none}
+.alba .spia{background:rgba(20,15,40,.38);padding:6px 12px;border-radius:999px;width:max-content;max-width:100%}
 .recensioni{background:#fff}
 .recensioni .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:center}
 .voto{background:var(--crema);border-radius:28px;padding:36px;text-align:center}
@@ -460,11 +464,11 @@ footer a[data-preferenze]{cursor:pointer}
 </div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="vendor/leaflet.js?v=202612161140"></script>
-<script src="js/prodotti.js?v=202612161140"></script>
-<script src="js/comune.js?v=202612161140"></script>
-<script src="js/listino.js?v=202612161140"></script>
-<script src="js/festa.js?v=202612161140"></script>
+<script src="vendor/leaflet.js?v=202612161148"></script>
+<script src="js/prodotti.js?v=202612161148"></script>
+<script src="js/comune.js?v=202612161148"></script>
+<script src="js/listino.js?v=202612161148"></script>
+<script src="js/festa.js?v=202612161148"></script>
 <script>{ montaListinoGrande("listino-box"); spiaUfficio("spia"); avviaConsenso(() => montaMappa("mappa","#E0452B",true)); }</script>
 <script>{
 const NS = "http://www.w3.org/2000/svg";

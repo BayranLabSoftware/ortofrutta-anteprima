@@ -1,6 +1,6 @@
 // Pezzi comuni ai nuovi bozzetti: mappa delle consegne, listino, spia dell'ufficio
 const ZONE = [["Aurelio – Boccea",41.903,12.418,"bottom"],["Primavalle",41.925,12.420,"left"],["Cassia",41.962,12.448,"top"],["Balduina",41.921,12.441,"top"],["Trionfale",41.912,12.450,"left"],["Prati",41.906,12.464,"bottom"],["Parioli",41.925,12.495,"right"],["Fleming",41.936,12.469,"top"],["Flaminio",41.921,12.474,"right"],["EUR",41.832,12.466,"bottom"]];
-const MAGAZZINO = [41.893,12.383];
+const MAGAZZINO = [41.9013,12.4037];
 
 function montaMappa(id, colore, unica){
   if (!window.L) return;
@@ -41,3 +41,21 @@ function spiaUfficio(id){
 
 const WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
 document.querySelectorAll("[data-wa]").forEach(e => e.insertAdjacentHTML("afterbegin", WA_SVG));
+
+// Consenso ai servizi esterni (mappa). Si ricorda la scelta nel browser.
+function avviaConsenso(caricaMappa){
+  const chiave = "cio-consenso", banner = document.getElementById("cookie");
+  let caricata = false;
+  const applica = v => {
+    try { localStorage.setItem(chiave, v); } catch(e) {}
+    if (banner) banner.hidden = true;
+    if (v === "si" && !caricata){ caricata = true; const m = document.getElementById("mappa"); if (m) m.innerHTML = ""; caricaMappa(); }
+  };
+  let scelta = null; try { scelta = localStorage.getItem(chiave); } catch(e) {}
+  if (scelta === "si") applica("si");
+  else if (!scelta && banner) banner.hidden = false;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-consenso]"); if (b){ applica(b.dataset.consenso); return; }
+    const p = e.target.closest("[data-preferenze]"); if (p){ e.preventDefault(); if (banner) banner.hidden = false; }
+  });
+}

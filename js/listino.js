@@ -71,8 +71,20 @@ function montaListinoGrande(id){
   const voce = p => p[0]
     ? `<li><img src="img/${p[0]}.jpg" alt="" loading="lazy">${p[1]}</li>`
     : `<li><i class="tondo" style="background-color:${p[3]}"></i>${p[1]}</li>`;
-  document.getElementById(id).innerHTML = ["inverno","primavera","estate","autunno","sempre"].map(s => {
+  const box = document.getElementById(id);
+  const gruppi = ["inverno","primavera","estate","autunno","sempre"];
+  box.innerHTML = gruppi.map(s => {
     const v = LISTINO.filter(p => p[2]===s);
-    return `<div class="stag ${s}${s===ora?' ora':''}"><h3>${NOMI_LISTINO[s]}${s===ora?' <span>adesso</span>':''}</h3><ul>${v.map(voce).join("")}</ul></div>`;
+    return `<div class="stag ${s}${s===ora?' ora vista':''}" data-gruppo="${s}"><h3>${NOMI_LISTINO[s]}${s===ora?' <span>adesso</span>':''}</h3><ul>${v.map(voce).join("")}</ul></div>`;
   }).join("");
+  // schede per il telefono (sul computer sono nascoste dal CSS)
+  const schede = document.createElement("div");
+  schede.className = "schede";
+  schede.innerHTML = gruppi.map(s => `<button type="button" data-gruppo="${s}" class="${s===ora?'on':''}">${NOMI_LISTINO[s]}${s===ora?' · adesso':''}</button>`).join("");
+  box.before(schede);
+  schede.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    schede.querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
+    box.querySelectorAll(".stag").forEach(x => x.classList.toggle("vista", x.dataset.gruppo===b.dataset.gruppo));
+  });
 }

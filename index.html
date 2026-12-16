@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-demo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161126">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -162,6 +160,97 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
 .stella{animation:brilla 3.5s ease-in-out infinite}
 .nuvole{animation:vento 50s ease-in-out infinite alternate}
 .uccelli{animation:volo 38s linear infinite}
+/* recensioni */
+.recensioni{background:#fff}
+.recensioni .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:center}
+.voto{background:var(--crema);border-radius:28px;padding:36px;text-align:center}
+.g-logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--soft);font-size:15px}
+.g-logo svg{width:26px;height:26px}
+.numero{font-family:"Instrument Serif",serif;font-size:96px;line-height:1;margin-top:10px}
+.stelle{color:#FBBC05;font-size:34px;letter-spacing:4px;line-height:1.2}
+.quante{color:var(--soft);margin-top:6px}
+.testo-rec h2 i{color:var(--pomodoro)}
+.testo-rec p{color:var(--soft);font-size:18px;margin:16px 0 26px;max-width:32em}
+.btn.chiaro-bordo{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+/* mappa ferma senza consenso */
+.mappa-ferma{height:100%;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:repeating-linear-gradient(45deg,#F3E9E0 0 14px,#EFE3D8 14px 28px);border-radius:26px;color:var(--soft)}
+.mappa-ferma button{cursor:pointer;border:0;font:inherit;font-weight:600}
+/* banner cookie */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 18px 50px rgba(20,15,40,.28);display:flex;gap:18px;align-items:center}
+.cookie[hidden]{display:none}
+.cookie p{font-size:15px;line-height:1.5}
+.cookie a{color:var(--pomodoro)}
+.cookie-btn{display:flex;gap:10px;flex:none}
+.cookie button{cursor:pointer;font:inherit;font-weight:600;min-height:46px;padding:0 20px}
+footer a[data-preferenze]{cursor:pointer}
+@media (max-width:900px){
+  .band{padding-top:44px;padding-bottom:44px}
+  h2{font-size:34px}
+  .alba{min-height:980px}
+  .titolo p{font-size:17px;margin:14px 0 20px}
+  /* giornata in 2x2 */
+  .giornata{grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:24px}
+  .giornata::before{display:none}
+  .giornata .ora{padding:0}
+  .giornata .ora i{position:static;margin:0 0 8px;width:40px;height:40px}
+  .giornata .ora b{font-size:22px}
+  .giornata .ora p{font-size:14px;line-height:1.4}
+  .testa p{font-size:15px}
+  /* clienti: tessere piccole, senza descrizione */
+  .clienti{grid-template-columns:1fr 1fr!important;gap:10px;margin-top:24px}
+  .cliente{padding:14px;display:flex;align-items:center;gap:10px;border-radius:16px}
+  .cliente svg{width:30px;height:30px;margin:0;flex:none}
+  .cliente b{font-size:18px;margin:0}
+  .cliente p{display:none}
+  /* storia compatta */
+  .storia .in{gap:26px}
+  .storia p.lead{font-size:16px;margin:10px 0 18px}
+  .tempi li{padding-bottom:14px}
+  .tempi b{font-size:22px}
+  .tempi p{font-size:14px}
+  .coppia{gap:12px}
+  .coppia img{aspect-ratio:1;border-radius:120px 120px 14px 14px}
+  .coppia figure:last-child{margin-top:0}
+  .coppia figcaption{font-size:19px}
+  .frase{font-size:24px;margin-top:0}
+  /* recensioni */
+  .recensioni .in{grid-template-columns:1fr;gap:22px}
+  .voto{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;align-items:center}
+  .g-logo{grid-column:1/-1}
+  .numero{font-size:64px;grid-row:span 2;margin:0}
+  .stelle{font-size:26px}
+  .testo-rec p{font-size:16px;margin:10px 0 18px}
+  .testo-rec .azioni .btn{flex:1 1 100%}
+  /* listino a schede */
+  .schede{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+  .schede::-webkit-scrollbar{display:none}
+  .schede button{flex:none;font:600 15px "Instrument Sans";border:1.5px solid var(--linea);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;cursor:pointer}
+  .schede button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .listino{grid-template-columns:1fr!important;margin-top:0}
+  .stag{display:none;padding:16px}
+  .stag.vista{display:block}
+  .stag h3{display:none}
+  .stag ul,.stag.sempre ul{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .stag li{font-size:14px;gap:8px;padding:5px 0}
+  .stag li img{width:34px;height:34px}
+  .stag li:hover img{transform:none}
+  .loghi{display:flex;overflow-x:auto;gap:10px;margin:22px -16px 0;padding:0 16px;scrollbar-width:none}
+  .loghi div{flex:0 0 104px;height:68px}
+  /* consegna e domande */
+  .consegna .in{gap:22px}
+  .consegna p{font-size:16px;margin:10px 0 16px}
+  .quartieri span{padding:6px 12px;font-size:14px}
+  #mappa{height:320px}
+  .faq details{padding:14px 0}
+  .faq summary{font-size:22px}
+  .skyline{height:70px}
+  footer .in{grid-template-columns:1fr 1fr;gap:22px}
+  footer .in>div:first-child{grid-column:1/-1}
+  footer p{font-size:14px}
+  .cookie{flex-direction:column;align-items:stretch;bottom:84px;padding:16px}
+  .cookie-btn .btn{flex:1}
+}
+@media (min-width:901px){.schede{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
@@ -217,9 +306,11 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
     </g>
     <g fill="#4E3352"><rect x="590" y="718" width="70" height="42"/><rect x="690" y="718" width="70" height="42"/><rect x="790" y="718" width="70" height="42"/><rect x="890" y="718" width="70" height="42"/></g>
     <g fill="#FFD9A0" opacity=".8"><rect x="600" y="726" width="50" height="6"/><rect x="700" y="726" width="50" height="6"/></g>
+    <g id="festa-dietro"></g>
     <!-- terreno -->
     <path d="M0 760 H1440 V860 H0Z" fill="#2B2340"/>
     <path d="M0 760 H1440 V768 H0Z" fill="#3C2F52"/>
+    <g id="festa-terra"></g>
     <!-- furgone frigo delle consegne, luce dal sole a sinistra -->
     <g id="camion" transform="translate(1000 616) scale(1.1)">
       <path d="M8 160 H360 L560 152 L520 140 L8 148Z" fill="url(#ombra-terra)"/>
@@ -253,9 +344,11 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
       <rect x="341" y="94" width="12" height="13" rx="3" fill="#FFF2C4"/>
       <rect x="338" y="116" width="22" height="13" rx="3" fill="#2B2340"/>
       <g id="ruote"></g>
+      <g id="festa-furgone"></g>
     </g>
     <!-- cassette: disegnate dallo script in fondo alla pagina -->
     <g id="cassette"></g>
+    <g id="festa-davanti"></g>
   </svg>
 
   <div class="testata">
@@ -263,6 +356,7 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
     <nav><a href="#giornata">La nostra giornata</a><a href="#storia">Chi siamo</a><a href="#listino">Listino</a><a href="#consegna">Consegna</a></nav>
   </div>
   <div class="titolo">
+    <p class="festa-pill" id="festa-pill" hidden></p>
     <h1>Quando Roma si sveglia, la frutta <i>migliore</i> l'abbiamo già scelta.</h1>
     <p>Siamo un ingrosso di famiglia, alla seconda generazione. Ogni mattina selezioniamo il meglio del mercato e lo portiamo nel vostro negozio, gratis.</p>
     <div class="azioni">
@@ -308,6 +402,23 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
   <p class="frase">«Dal lavoro dei nostri clienti, unito al nostro, dipende la gioia delle persone a tavola.»</p>
 </div></section>
 
+<section class="band recensioni" id="recensioni"><div class="in">
+  <div class="voto">
+    <div class="g-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Recensioni Google</span></div>
+    <p class="numero">5,0</p>
+    <p class="stelle" aria-label="5 stelle su 5">★★★★★</p>
+    <p class="quante">22 recensioni, tutte a 5 stelle</p>
+  </div>
+  <div class="testo-rec">
+    <h2>Cosa dicono <i>di noi</i></h2>
+    <p>Fruttivendoli, ristoratori e commercianti che si riforniscono da noi ci hanno lasciato il loro giudizio su Google. Leggete le loro parole direttamente lì, oppure lasciateci la vostra.</p>
+    <div class="azioni">
+      <a class="btn scuro" href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7" target="_blank" rel="noopener">Leggi le recensioni su Google</a>
+      <a class="btn chiaro-bordo" href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7" target="_blank" rel="noopener">Lascia una recensione</a>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="listino"><div class="in">
   <div class="testa"><h2>Il listino delle stagioni</h2><p>Cosa trovate da noi nei diversi periodi dell'anno, oltre ai grandi marchi. Per la merce di oggi, chiamateci.</p></div>
   <div class="listino" id="listino-box"></div>
@@ -320,7 +431,7 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
     <p>Partiamo dal magazzino di Acquafredda e arriviamo nei quartieri di Roma nord-ovest e all'EUR. Chiamate l'ufficio per concordare il giorno e l'orario.</p>
     <div class="quartieri"><span>Aurelio – Boccea</span><span>Primavalle</span><span>Cassia</span><span>Balduina</span><span>Trionfale</span><span>Prati</span><span>Parioli</span><span>Fleming</span><span>Flaminio</span><span>EUR</span></div>
   </div>
-  <div><div id="mappa"></div><p class="nota">Zone indicative.</p></div>
+  <div><div id="mappa"><div class="mappa-ferma"><p>La mappa viene caricata da un servizio esterno.</p><button class="btn scuro" type="button" data-consenso="si">Mostra la mappa</button></div></div><p class="nota">Zone indicative.</p></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="faq">
@@ -340,16 +451,21 @@ footer .fondo{grid-column:1/-1;border-top:1px solid rgba(255,246,238,.15);paddin
   <div><a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a></div>
   <div><h4>Dove siamo</h4><p>Via dei Casali di Acquafredda 21<br>00166 Roma<br><a href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7">Apri la mappa</a></p></div>
   <div><h4>Ufficio</h4><p>Lunedì – venerdì, 6:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a><br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p></div>
-  <div class="fondo"><span>© 2026 C.I.O. Centro Ingrosso Ortofrutta di Diego Venditti · P.IVA da inserire</span><span>Privacy · Cookie · <span title="Agretti: foto di Josef Schlaghecken, CC BY-SA 4.0, via Wikimedia Commons. Altre foto: Unsplash, Pexels, archivio C.I.O.">Crediti foto</span></span></div>
+  <div class="fondo"><span>© 2026 C.I.O. Centro Ingrosso Ortofrutta di Diego Venditti · P.IVA da inserire</span><span>Privacy · <a href="cookie.html">Cookie</a> · <a href="#" data-preferenze>Preferenze</a> · <span title="Agretti: foto di Josef Schlaghecken, CC BY-SA 4.0, via Wikimedia Commons. Altre foto: Unsplash, Pexels, archivio C.I.O.">Crediti foto</span></span></div>
 </div></footer>
 
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Preferenze cookie">
+  <p><b>Cookie e servizi esterni.</b> Questo sito usa solo strumenti tecnici necessari al funzionamento. La mappa delle consegne viene caricata da un servizio esterno solo se acconsenti. <a href="cookie.html">Maggiori informazioni</a></p>
+  <div class="cookie-btn"><button type="button" class="btn chiaro-bordo" data-consenso="no">Rifiuta</button><button type="button" class="btn scuro" data-consenso="si">Accetta</button></div>
+</div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/prodotti.js"></script>
-<script src="js/comune.js"></script>
-<script src="js/listino.js"></script>
-<script>{ montaListinoGrande("listino-box"); spiaUfficio("spia"); montaMappa("mappa","#E0452B",true); }</script>
+<script src="vendor/leaflet.js?v=202612161126"></script>
+<script src="js/prodotti.js?v=202612161126"></script>
+<script src="js/comune.js?v=202612161126"></script>
+<script src="js/listino.js?v=202612161126"></script>
+<script src="js/festa.js?v=202612161126"></script>
+<script>{ montaListinoGrande("listino-box"); spiaUfficio("spia"); avviaConsenso(() => montaMappa("mappa","#E0452B",true)); }</script>
 <script>{
 const NS = "http://www.w3.org/2000/svg";
 function frutto(t,cx,cy,r,i){

@@ -144,8 +144,8 @@ const fuochi = (colori, n) => [[300,170],[640,110],[930,200],[1200,130],[760,330
 
 const annoInCielo = () => {
   const d = new Date(), anno = d.getMonth() === 11 ? d.getFullYear()+1 : d.getFullYear();
-  return `<g class="brilla-lento"><text x="1120" y="300" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="160" fill="#FFE7A0" opacity=".22">${anno}</text>
-  <text x="1120" y="300" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="160" fill="none" stroke="#FFE7A0" stroke-width="2.5">${anno}</text></g>`;
+  return `<g class="brilla-lento"><text x="1120" y="360" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="160" fill="#FFE7A0" opacity=".22">${anno}</text>
+  <text x="1120" y="360" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="160" fill="none" stroke="#FFE7A0" stroke-width="2.5">${anno}</text></g>`;
 };
 
 const befana = s => `<g class="volo-befana"><g transform="translate(260 220) rotate(-10) scale(${s})">
@@ -179,7 +179,7 @@ const coriandoli = n => Array.from({length:n}, () => {
   return `<rect class="fiocco" x="${x|0}" y="${y|0}" width="${f1(rnd(6,11))}" height="${f1(rnd(10,16))}" rx="2" fill="${c}" style="animation-duration:${f1(rnd(7,13))}s;animation-delay:${f1(-rnd(0,13))}s"/>`;
 }).join("");
 const stelleFilanti = () => ["#FF5A7A","#FFD23F","#4DD2FF","#7CFF6B","#B07CFF"].map((c, i) =>
-  `<path d="M${-40+i*300} ${10+i*14} q60 50 120 10 t120 20 t120 -10 t120 30" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("");
+  `<path d="M${-40+i*300} ${215+i*14} q60 50 120 10 t120 20 t120 -10 t120 30" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("");
 const maschera = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M-70 -10 Q-40 -40 0 -18 Q40 -40 70 -10 Q60 30 20 26 Q0 10 -20 26 Q-60 30 -70 -10Z" fill="#7A2E8C"/>
   <path d="M-70 -10 Q-40 -40 0 -18 Q40 -40 70 -10 Q40 -24 0 -8 Q-40 -24 -70 -10Z" fill="#B05CC4"/>
@@ -188,14 +188,14 @@ const maschera = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M60 -16 Q90 -70 130 -60 Q96 -50 78 -12Z" fill="#F4C430"/><path d="M64 -14 Q100 -50 140 -30 Q100 -30 74 -6Z" fill="#E8434B"/></g>`;
 
 const cuori = n => Array.from({length:n}, () => {
-  const x = rnd(60,1380), y = rnd(80,720), s = rnd(.9,2.2);
+  const x = rnd(60,1380), y = rnd(380,760), s = rnd(.9,2.2);
   return `<path class="cuore" d="M0 6 C0 -2 12 -2 12 6 C12 -2 24 -2 24 6 C24 14 12 20 12 24 C12 20 0 14 0 6Z" fill="${["#FF6F8E","#E8435F","#FFB3C4"][Math.floor(rnd(0,3))]}" transform="translate(${x|0} ${y|0}) scale(${s.toFixed(2)})" style="animation-delay:${f1(-rnd(0,10))}s"/>`;
 }).join("");
 
 const pipistrello = (x, y, s, rit) => `<g class="svolazza" style="animation-delay:${rit}s"><path transform="translate(${x} ${y}) scale(${s})" d="M0 0 q10 -14 22 -3 q5 -10 9 -2 l3 -6 l3 6 q4 -8 9 2 q12 -11 22 3 q-14 -3 -19 8 q-6 -7 -12 -2 q-6 -5 -12 2 q-5 -11 -19 -8Z" fill="#120B1E"/></g>`;
-const luna = () => `<circle cx="1140" cy="180" r="190" fill="url(#fx-alone-luna)"/><circle cx="1140" cy="180" r="82" fill="url(#fx-luna)"/>
-  <circle cx="1112" cy="160" r="14" fill="#D9C68A" opacity=".55"/><circle cx="1160" cy="205" r="20" fill="#D9C68A" opacity=".45"/><circle cx="1170" cy="150" r="8" fill="#D9C68A" opacity=".5"/>`;
-const ragnatela = () => { let s = `<g stroke="#F2E9FF" stroke-width="1.6" fill="none" opacity=".55">`;
+const luna = () => `<circle cx="1140" cy="290" r="145" fill="url(#fx-alone-luna)"/><circle cx="1140" cy="290" r="82" fill="url(#fx-luna)"/>
+  <circle cx="1112" cy="270" r="14" fill="#D9C68A" opacity=".55"/><circle cx="1160" cy="315" r="20" fill="#D9C68A" opacity=".45"/><circle cx="1170" cy="260" r="8" fill="#D9C68A" opacity=".5"/>`;
+const ragnatela = () => { let s = `<g stroke="#F2E9FF" stroke-width="1.6" fill="none" opacity=".55" transform="translate(0 150) scale(.75) translate(480 0)">`;
   for (let a = 0; a <= 90; a += 18){ const r = a*Math.PI/180; s += `<path d="M1440 0 L${f1(1440-260*Math.cos(r))} ${f1(260*Math.sin(r))}"/>`; }
   for (let d = 50; d <= 250; d += 50){ let p = ""; for (let a = 0; a <= 90; a += 18){ const r = a*Math.PI/180; p += (a?" L":"M") + `${f1(1440-d*Math.cos(r))} ${f1(d*Math.sin(r))}`; } s += `<path d="${p}"/>`; }
   return s + `<path d="M1300 0 V130"/><circle cx="1300" cy="140" r="9" fill="#1A1529" stroke="none"/></g>`; };
@@ -233,13 +233,16 @@ const bandierine = colori => { let p = "M560 676", b = "", k = 0;
       b += `<path d="M${f1(bx-6)} ${f1(by)} L${f1(bx+6)} ${f1(by)} L${f1(bx)} ${f1(by+15)}Z" fill="${colori[k++%colori.length]}"/>`; } }
   return `<path d="${p}" stroke="#1A1529" stroke-width="1.5" fill="none"/>${b}`; };
 const frecce = S => {
-  // pattuglia in formazione a freccia: ogni jet lascia la sua scia (verde, bianco, rosso)
-  const pos = [[1180,170,"#FFFFFF"],[1120,135,"#2E8B57"],[1120,205,"#D9342B"],[1060,100,"#2E8B57"],[1060,240,"#D9342B"]];
+  // pattuglia a freccia, muso a destra; ogni jet lascia la sua scia (bianco al centro, verde sopra, rosso sotto)
+  const l = S ? 64 : 118, h = l*201/621;
+  const pos = S ? [[860,560,"#FFFFFF"],[815,538,"#2E8B57"],[815,582,"#D9342B"],[770,516,"#2E8B57"],[770,604,"#D9342B"]]
+                : [[1240,250,"#FFFFFF"],[1170,212,"#2E8B57"],[1170,288,"#D9342B"],[1100,174,"#2E8B57"],[1100,326,"#D9342B"]];
   let scie = "", jet = "";
-  pos.forEach(([x, y, c], i) => {
-    const coda = x - 40;
-    scie += `<path d="M-60 ${y+130} C${x*.35} ${y+90} ${x*.65} ${y+20} ${coda} ${y+2}" stroke="${c}" stroke-width="${S?16:20}" stroke-linecap="round" fill="none" opacity=".85" filter="url(#fx-fumo)"/>`;
-    jet += ill("jet", x, y + 26, 92, "", `filter="url(#fx-blu-frecce)"`);
+  pos.forEach(([x, y, c]) => {
+    const coda = x - l*.46, ys = y + h*.05;
+    const da = S ? 500 : -80;
+    scie += `<path d="M${da} ${ys + (S ? 40 : 150)} C${f1(da + (coda-da)*.4)} ${ys + (S ? 30 : 110)} ${f1(da + (coda-da)*.75)} ${ys + 6} ${f1(coda)} ${f1(ys)}" stroke="${c}" stroke-width="${S ? 9 : 17}" stroke-linecap="round" fill="none" opacity=".8" filter="url(#fx-fumo)"/>`;
+    jet += ill("frecce", x, y + h/2, l);
   });
   return scie + jet;
 };
@@ -273,7 +276,7 @@ const SUL_FURGONE = {
 
 // ---------- illustrazioni (Pixabay, licenza libera) ----------
 const DIM = { // larghezza × altezza delle immagini pulite
-  "albero":[640,700],"fantasma":[494,700],"chiavi":[550,700],"jet":[700,484],"infiorata":[700,700],"spiaggia":[700,525],"ghirlanda":[700,692],"calza":[368,700],"befana":[700,620],
+  "albero":[640,700],"fantasma":[494,700],"chiavi":[550,700],"jet":[700,484],"frecce":[621,201],"infiorata":[700,700],"spiaggia":[700,525],"ghirlanda":[700,692],"calza":[368,700],"befana":[700,620],
   "fuochi-1":[700,700],"fuochi-2":[700,638],"fuochi-3":[700,692],"fuochi-4":[700,699],"fuochi-5":[658,700],
   "zucca-1":[700,670],"zucca-2":[700,617],"pasqua-1":[700,668],"pasqua-2":[574,700],"uovo-1":[526,699],"uovo-2":[700,403],
   "maschera-1":[662,350],"maschera-2":[662,350],"maschera-3":[700,333],"maschera-4":[631,700],
@@ -290,15 +293,21 @@ const petali = n => Array.from({length:n}, () => {
   return `<ellipse class="fiocco" cx="${x|0}" cy="${y|0}" rx="${f1(r)}" ry="${f1(r*.55)}" fill="${c}" opacity=".9" style="animation-duration:${f1(rnd(10,18))}s;animation-delay:${f1(-rnd(0,18))}s"/>`;
 }).join("");
 const infiorata = (x, y, rx) => `<g transform="translate(${x} ${y}) scale(${rx/300} ${rx/300*.26})"><g clip-path="url(#fx-clip-tondo)"><image href="img/feste/infiorata.png" x="-300" y="-300" width="600" height="600"/></g><circle r="300" fill="none" stroke="#FFF6D8" stroke-width="10" opacity=".8"/></g>`;
-const chiaviInCielo = (x, y, l) => `<g class="brilla-lento"><circle cx="${x}" cy="${y - l*.62}" r="${l*.95}" fill="url(#fx-oro-alone)"/></g>${ill("chiavi", x, y, l)}`;
-const fuochiImg = S => [["fuochi-1",300,330,260],["fuochi-2",680,250,230],["fuochi-3",1000,330,260],["fuochi-4",1240,300,240],["fuochi-5",120,420,200],["fuochi-1",860,500,180],["fuochi-3",470,520,170]]
+const chiaviInCielo = (x, y, l) => `<g class="brilla-lento"><circle cx="${x}" cy="${y - l*.62}" r="${l*.68}" fill="url(#fx-oro-alone)"/></g>${ill("chiavi", x, y, l)}`;
+const fuochiImg = S => [["fuochi-1",300,420,240],["fuochi-2",680,370,200],["fuochi-3",1000,420,240],["fuochi-4",1260,400,220],["fuochi-5",120,480,170],["fuochi-1",860,560,160],["fuochi-3",470,590,150]]
   .filter((f, i) => !S || [1,2,5].includes(i))
   .map(([n, x, y, l], i) => `<g class="scoppio" style="transform-origin:${x}px ${y - l/2}px;animation-delay:${f1(i*.6)}s">${ill(n, x, y, l)}</g>`).join("");
-const calzeImg = () => { let p = "M0 34", b = ""; const w = 1440/6;
-  for (let i = 0; i < 6; i++){ const a = i*w; p += ` Q${a+w/2} 104 ${a+w} 34`; }
-  for (let i = 0; i < 16; i++){ const x = 45 + i*90, t = (x % w)/w, y = 34 + 2*(1-t)*t*70*2;
-    b += `<g class="dondola" style="transform-origin:${x}px ${f1(y)}px;animation-delay:${(i%4)*.3}s"><path d="M${x} ${f1(y)} v6" stroke="#1A1529" stroke-width="2"/>${ill("calza", x, y+66, 32, "", `transform="rotate(${i%2?8:-8} ${x} ${f1(y)})"`)}</g>`; }
+const calzeImg = S => { const z = zona(S), w = (z.x1 - z.x0)/z.n, sz = S ? 22 : 34; let p = `M${z.x0} ${z.y}`, b = "";
+  for (let i = 0; i < z.n; i++){ const a = z.x0 + i*w; p += ` Q${a+w/2} ${z.y + z.ab*2} ${a+w} ${z.y}`; }
+  const quante = S ? 7 : 8;
+  for (let i = 0; i < quante; i++){ const x = z.x0 + (z.x1 - z.x0)*(i+.5)/quante, t = ((x - z.x0) % w)/w, y = z.y + 2*(1-t)*t*z.ab*2;
+    b += `<g class="dondola" style="transform-origin:${f1(x)}px ${f1(y)}px;animation-delay:${(i%4)*.3}s"><path d="M${f1(x)} ${f1(y)} v5" stroke="#1A1529" stroke-width="2"/>${ill("calza", x, y + 5 + sz*1.9, sz, "", `transform="rotate(${i%2?7:-7} ${f1(x)} ${f1(y)})"`)}</g>`; }
   return `<path d="${p}" stroke="#1A1529" stroke-width="2" fill="none"/>${b}`; };
+
+// Zona per fili di luci e festoni: sotto la testata e a destra del titolo (computer),
+// sopra il furgone (telefono). Mai nella fascia del logo e del menu.
+const zona = S => S ? {x0:540, x1:900, y:604, n:3, ab:14} : {x0:900, x1:1440, y:172, n:3, ab:22};
+const filoZona = (S, colori, r) => { const z = zona(S); return filo(z.x0, z.x1, z.y, z.n, z.ab, colori, S ? r*.8 : r); };
 
 // ---------- composizione ----------
 function compone(id){
@@ -308,22 +317,22 @@ function compone(id){
   const dietroX = S ? 612 : 704;         // dietro le cassette
   switch (id){
     case "natale":
-      d.dietro = neveSuiTetti() + filo(0, 1440, 6, 5, 36, ["#FF4D4D","#FFD54A","#4DD2FF","#7CFF6B","#FF9AE0"], 6) + neve(90, 2, 5);
+      d.dietro = neveSuiTetti() + filoZona(S, ["#FF4D4D","#FFD54A","#4DD2FF","#7CFF6B","#FF9AE0"], 6) + neve(90, 2, 5);
       d.terra = mantoNevoso() + ill("albero", dietroX, 778, S ? 230 : 280);
       d.davanti = neve(40, 3, 6.5) + (posto ? ombra(posto, 808, 170) + ill("albero", posto, 812, 170) : ""); break;
     case "capodanno":
-      d.dietro = fuochiImg(S) + (S ? "" : annoInCielo()) + filo(0, 1440, 6, 5, 32, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
+      d.dietro = fuochiImg(S) + (S ? "" : annoInCielo()) + filoZona(S, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
       d.davanti = coriandoli(30); break;
     case "sanpietro":
-      d.dietro = bandierine(["#F4C430","#FFFFFF"]) + filo(0, 1440, 6, 5, 32, ["#F4C430","#FFFFFF","#F4C430"], 5.5)
+      d.dietro = bandierine(["#F4C430","#FFFFFF"]) + filoZona(S, ["#F4C430","#FFFFFF","#F4C430"], 5.5)
         + chiaviInCielo(S ? 836 : 1130, S ? 672 : 420, S ? 92 : 210) + petali(S ? 40 : 70);
       d.terra = infiorata(S ? 690 : 560, S ? 830 : 826, S ? 230 : 330); break;
     case "befana":
-      d.dietro = neveSuiTetti() + calzeImg() + `<g class="volo-befana">${ill("befana", 260, 380, S ? 300 : 400)}</g>` + neve(50, 2, 4.5);
+      d.dietro = neveSuiTetti() + calzeImg(S) + `<g class="volo-befana">${ill("befana", 260, S ? 690 : 640, S ? 210 : 320)}</g>` + neve(50, 2, 4.5);
       d.terra = mantoNevoso(); break;
     case "carnevale":
       d.dietro = stelleFilanti() + coriandoli(80)
-        + `<g class="fluttua">${ill("maschera-1", 1180, 300, 230)}</g><g class="fluttua" style="animation-delay:-1.5s">${ill("maschera-3", 300, 260, 220)}</g>`
+        + `<g class="fluttua">${ill("maschera-1", 1180, 330, 220)}</g><g class="fluttua" style="animation-delay:-1.5s">${ill("maschera-3", 330, 370, 200)}</g>`
         + (S ? "" : `<g class="fluttua" style="animation-delay:-2.5s">${ill("maschera-2", 980, 470, 170)}</g>`);
       d.davanti = coriandoli(35) + (S ? ill("maschera-4", 880, 800, 90) : ombra(500, 806, 150) + ill("maschera-4", 500, 812, 150)); break;
     case "sanvalentino":
@@ -334,7 +343,7 @@ function compone(id){
       d.davanti = S ? ill("pasqua-2", 620, 712, 120) + ill("uovo-2", 884, 800, 90)
                     : ombra(470, 808, 160) + ill("pasqua-1", 470, 812, 170) + ill("uovo-1", 690, 712, 110) + ill("pasqua-2", 880, 704, 130) + ill("uovo-2", 575, 816, 110); break;
     case "repubblica":
-      d.dietro = frecce(S) + bandierine(["#2E8B57","#FFFFFF","#D9342B"]) + filo(0, 1440, 6, 5, 30, ["#2E8B57","#FFFFFF","#D9342B"], 5); break;
+      d.dietro = frecce(S) + bandierine(["#2E8B57","#FFFFFF","#D9342B"]); break;
     case "ferragosto":
       d.terra = `<path d="M0 756 H1440 V790 H0Z" fill="url(#fx-mare)"/>
         <path d="M0 784 Q60 774 120 784 T240 784 T360 784 T480 784 T600 784 T720 784 T840 784 T960 784 T1080 784 T1200 784 T1320 784 T1440 784 V796 H0Z" fill="#FFFFFF" opacity=".85" class="onda"/>
@@ -346,7 +355,7 @@ function compone(id){
       d.davanti = S ? ill("anguria-3", 640, 712, 95) + ill("anguria-1", 884, 800, 90)
                     : ombra(480, 806, 190) + ill("ombrellone-1", 470, 812, 150) + ill("anguria-2", 600, 824, 110) + ill("anguria-3", 700, 708, 100) + ill("anguria-4", 890, 706, 110) + ill("anguria-1", 380, 826, 90); break;
     case "halloween":
-      d.dietro = luna() + ragnatela() + [[200,150,1.6],[340,230,1.1],[520,120,1.3],[880,200,1.5],[1000,110,1.1],[1260,330,1.4],[700,300,1],[420,330,1.2]].map(([x,y,s],i)=>pipistrello(x,y,s,i*.3)).join("") + fantasma(1300, 470, 1.1) + (S ? fantasma(840, 520, .9) : "");
+      d.dietro = luna() + ragnatela() + [[200,250,1.6],[340,330,1.1],[520,220,1.3],[880,260,1.5],[1000,200,1.1],[1260,450,1.4],[700,380,1],[420,420,1.2]].map(([x,y,s],i)=>pipistrello(x,y,s,i*.3)).join("") + fantasma(1300, 470, 1.1) + (S ? fantasma(840, 520, .9) : "");
       d.davanti = S ? ill("zucca-1", 625, 712, 130) + ill("zucca-2", 884, 804, 90)
                     : `<circle cx="880" cy="640" r="120" fill="#FFB347" opacity=".18"/>` + ill("zucca-1", 880, 712, 190)
                       + ombra(500, 806, 170) + ill("zucca-2", 470, 812, 150) + ill("zucca-1", 580, 818, 110); break;
@@ -363,7 +372,7 @@ const STILE = `
 @keyframes scoppio{0%{transform:scale(.1);opacity:0}10%{opacity:1}60%{transform:scale(1);opacity:.95}100%{transform:scale(1.12);opacity:0}}
 .brilla-lento{animation:brillio 2.4s ease-in-out infinite alternate}
 .cuore{animation:sale 11s linear infinite}
-@keyframes sale{from{translate:0 140px;opacity:0}20%{opacity:.9}to{translate:0 -280px;opacity:0}}
+@keyframes sale{from{translate:0 100px;opacity:0}20%{opacity:.9}to{translate:0 -200px;opacity:0}}
 .svolazza{animation:svolazza 2.2s ease-in-out infinite alternate}
 @keyframes svolazza{to{translate:24px -14px}}
 .fluttua{animation:fluttua 4s ease-in-out infinite alternate}

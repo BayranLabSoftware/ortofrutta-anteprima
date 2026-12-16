@@ -64,6 +64,9 @@ const DEFS = `
 <radialGradient id="fx-oro-alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE38A" stop-opacity=".7"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>
 <linearGradient id="fx-sabbia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E2B4"/><stop offset="1" stop-color="#E2B878"/></linearGradient>
 <linearGradient id="fx-mare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8FB8"/><stop offset="1" stop-color="#5FD0DA"/></linearGradient>
+<linearGradient id="fx-ghisa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4262"/><stop offset=".45" stop-color="#2A2340"/><stop offset="1" stop-color="#15111F"/></linearGradient>
+<linearGradient id="fx-vetro-caldo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CF"/><stop offset="1" stop-color="#FFB347"/></linearGradient>
+<radialGradient id="fx-lampione" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
 <clipPath id="fx-clip-tondo"><circle cx="0" cy="0" r="300"/></clipPath>
 <linearGradient id="fx-scia-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E8B57" stop-opacity="0"/><stop offset=".35" stop-color="#2E8B57" stop-opacity=".8"/><stop offset="1" stop-color="#2E8B57"/></linearGradient>
 <linearGradient id="fx-scia-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
@@ -297,17 +300,62 @@ const chiaviInCielo = (x, y, l) => `<g class="brilla-lento"><circle cx="${x}" cy
 const fuochiImg = S => [["fuochi-1",300,420,240],["fuochi-2",680,370,200],["fuochi-3",1000,420,240],["fuochi-4",1260,400,220],["fuochi-5",120,480,170],["fuochi-1",860,560,160],["fuochi-3",470,590,150]]
   .filter((f, i) => !S || [1,2,5].includes(i))
   .map(([n, x, y, l], i) => `<g class="scoppio" style="transform-origin:${x}px ${y - l/2}px;animation-delay:${f1(i*.6)}s">${ill(n, x, y, l)}</g>`).join("");
-const calzeImg = S => { const z = zona(S), w = (z.x1 - z.x0)/z.n, sz = S ? 22 : 34; let p = `M${z.x0} ${z.y}`, b = "";
-  for (let i = 0; i < z.n; i++){ const a = z.x0 + i*w; p += ` Q${a+w/2} ${z.y + z.ab*2} ${a+w} ${z.y}`; }
-  const quante = S ? 7 : 8;
-  for (let i = 0; i < quante; i++){ const x = z.x0 + (z.x1 - z.x0)*(i+.5)/quante, t = ((x - z.x0) % w)/w, y = z.y + 2*(1-t)*t*z.ab*2;
-    b += `<g class="dondola" style="transform-origin:${f1(x)}px ${f1(y)}px;animation-delay:${(i%4)*.3}s"><path d="M${f1(x)} ${f1(y)} v5" stroke="#1A1529" stroke-width="2"/>${ill("calza", x, y + 5 + sz*1.9, sz, "", `transform="rotate(${i%2?7:-7} ${f1(x)} ${f1(y)})"`)}</g>`; }
-  return `<path d="${p}" stroke="#1A1529" stroke-width="2" fill="none"/>${b}`; };
 
-// Zona per fili di luci e festoni: sotto la testata e a destra del titolo (computer),
-// sopra il furgone (telefono). Mai nella fascia del logo e del menu.
-const zona = S => S ? {x0:540, x1:900, y:604, n:3, ab:14} : {x0:900, x1:1440, y:172, n:3, ab:22};
-const filoZona = (S, colori, r) => { const z = zona(S); return filo(z.x0, z.x1, z.y, z.n, z.ab, colori, S ? r*.8 : r); };
+// Fili di luci e festoni di calze: tesi tra due lampioni romani, come le luminarie in strada.
+// Computer: ai lati del furgone, a destra del titolo. Telefono: ai bordi della scena, sopra il furgone.
+// Mai nella fascia del logo e del menu.
+// Posizione dei lampioni calcolata sullo spazio libero vero dello schermo (in coordinate della scena):
+// a destra del titolo se c'è posto, altrimenti sotto i testi e sopra il furgone; se non c'è posto, niente.
+const LAMPIONI = (S, pende) => {
+  const svg = document.querySelector("svg.scena"); if (!svg || !svg.getScreenCTM()) return null;
+  const inv = svg.getScreenCTM().inverse();
+  const vb = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(inv); return p; };
+  const top = sel => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+  const testata = top(".testata"), h1 = top(".titolo h1"), sp = top(".titolo p:not(.festa-pill)"), spia = top("#spia");
+  const visL = vb(0, 0).x + 26, visR = vb(innerWidth, 0).x - 26;
+  const testoDestra = vb(Math.max(h1 ? h1.right : 0, sp ? sp.right : 0, spia ? spia.right : 0) + 36, 0).x;
+  const sottoTesata = vb(0, testata.bottom + 34).y, sottoTesti = vb(0, (spia || sp).bottom).y;
+  const tettoFurgone = S ? 672 : 598, base = 766;
+  // 1) a destra del titolo
+  let a = Math.max(testoDestra, S ? 0 : 960), b = visR;
+  if (b - a >= 260){ const t = Math.max(sottoTesata + 10, 150); const sag = Math.min(36, (b - a)*.09);
+    if (t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag}; }
+  // 2) sotto i testi, sopra il furgone
+  a = visL; b = visR;
+  const t = sottoTesti + 15, sag = 7;   // la pallina in cima al lampione sta 13 sopra "top"
+  if (b - a >= 200 && t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag};
+  return null;
+};
+const lampione = (x, base, top) => `<g>
+  <circle cx="${x}" cy="${top+18}" r="78" fill="url(#fx-lampione)"/>
+  <rect x="${x-4}" y="${top+40}" width="8" height="${base-top-70}" fill="url(#fx-ghisa)"/>
+  <rect x="${x-7}" y="${top+38}" width="14" height="6" rx="2" fill="#2A2340"/><rect x="${x-6}" y="${top+90}" width="12" height="4" rx="2" fill="#2A2340"/>
+  <rect x="${x-7}" y="${base-74}" width="14" height="8" rx="2" fill="#2A2340"/>
+  <path d="M${x-17} ${base} L${x-11} ${base-38} Q${x} ${base-46} ${x+11} ${base-38} L${x+17} ${base}Z" fill="url(#fx-ghisa)"/>
+  <path d="M${x-15} ${top+10} L${x+15} ${top+10} L${x+11} ${top+36} L${x-11} ${top+36}Z" fill="url(#fx-vetro-caldo)"/>
+  <path d="M${x} ${top+10} V${top+36} M${x-8} ${top+10} L${x-6} ${top+36} M${x+8} ${top+10} L${x+6} ${top+36}" stroke="#2A2340" stroke-width="1.4"/>
+  <path d="M${x-15} ${top+10} L${x+15} ${top+10} L${x+11} ${top+36} L${x-11} ${top+36}Z" fill="none" stroke="#2A2340" stroke-width="2.2"/>
+  <path d="M${x-20} ${top+11} Q${x} ${top-16} ${x+20} ${top+11}Z" fill="#2A2340"/><path d="M${x-14} ${top+5} Q${x-4} ${top-6} ${x+2} ${top-6}" stroke="#5E5274" stroke-width="2" fill="none"/>
+  <circle cx="${x}" cy="${top-9}" r="3.5" fill="#2A2340"/><rect x="${x-11}" y="${top+36}" width="22" height="5" rx="2" fill="#2A2340"/>
+  <circle cx="${x}" cy="${top+48}" r="3" fill="none" stroke="#2A2340" stroke-width="2"/>
+</g>`;
+// punto del filo alla frazione t tra i due lampioni (curva quadratica)
+const sulFilo = (L, t) => { const y0 = L.top + 48; return [L.a + (L.b - L.a)*t, y0 + 2*(1-t)*t*L.sag*2]; };
+const filoTra = L => `<path d="M${L.a} ${L.top+48} Q${(L.a+L.b)/2} ${L.top+48+L.sag*2} ${L.b} ${L.top+48}" stroke="#1A1529" stroke-width="2" fill="none"/>`;
+const filoZona = (S, colori, r) => {
+  const L = LAMPIONI(S, (S ? r*.8 : r)*3 + 6); if (!L) return "";
+  const quante = Math.max(6, Math.round((L.b - L.a)/26)); let b = "";
+  for (let i = 1; i <= quante; i++){ const [x, y] = sulFilo(L, i/(quante+1)); const rr = S ? r*.8 : r;
+    b += `<path d="M${f1(x)} ${f1(y)} v4" stroke="#1A1529" stroke-width="2"/>` + lampadina(x, y + 4 + rr, colori[i % colori.length], rr, (i%5)*.35); }
+  return lampione(L.a, L.base, L.top) + lampione(L.b, L.base, L.top) + filoTra(L) + b;
+};
+const calzeImg = S => {
+  const sz = S ? 17 : 34, L = LAMPIONI(S, 6 + sz*1.9); if (!L) return "";
+  const quante = Math.max(4, Math.round((L.b - L.a)/(sz*1.6))); let b = "";
+  for (let i = 1; i <= quante; i++){ const [x, y] = sulFilo(L, i/(quante+1));
+    b += `<g class="dondola" style="transform-origin:${f1(x)}px ${f1(y)}px;animation-delay:${(i%4)*.3}s"><path d="M${f1(x)} ${f1(y)} v5" stroke="#1A1529" stroke-width="2"/>${ill("calza", x, y + 5 + sz*1.9, sz, "", `transform="rotate(${i%2?6:-6} ${f1(x)} ${f1(y)})"`)}</g>`; }
+  return lampione(L.a, L.base, L.top) + lampione(L.b, L.base, L.top) + filoTra(L) + b;
+};
 
 // ---------- composizione ----------
 function compone(id){
@@ -318,7 +366,7 @@ function compone(id){
   switch (id){
     case "natale":
       d.dietro = neveSuiTetti() + filoZona(S, ["#FF4D4D","#FFD54A","#4DD2FF","#7CFF6B","#FF9AE0"], 6) + neve(90, 2, 5);
-      d.terra = mantoNevoso() + ill("albero", dietroX, 778, S ? 230 : 280);
+      d.terra = mantoNevoso() + ill("albero", dietroX, 778, S ? 196 : 280);
       d.davanti = neve(40, 3, 6.5) + (posto ? ombra(posto, 808, 170) + ill("albero", posto, 812, 170) : ""); break;
     case "capodanno":
       d.dietro = fuochiImg(S) + (S ? "" : annoInCielo()) + filoZona(S, ["#FFD54A","#FFFFFF","#FFE7A0"], 5.5);
@@ -408,19 +456,25 @@ function applica(id){
   fermate.forEach((st, i) => st.setAttribute("stop-color", (f ? f.cielo : CIELO_BASE)[i]));
   const sole = svg && svg.querySelector(".sole");
   if (sole) sole.style.display = id === "halloween" ? "none" : "";
+  // prima l'augurio (cambia l'altezza dei testi), poi le decorazioni che si misurano sui testi
+  const pill = document.getElementById("festa-pill");
+  if (pill){ pill.hidden = !f; if (f){ pill.textContent = f.augurio; pill.style.setProperty("--festa", f.colore); } }
   const d = f ? compone(id) : {dietro:"", terra:"", davanti:"", furgone:""};
   [["festa-dietro","dietro"],["festa-terra","terra"],["festa-davanti","davanti"],["festa-furgone","furgone"]].forEach(([g, k]) => {
     const el = document.getElementById(g); if (el) el.innerHTML = d[k];
   });
-  const pill = document.getElementById("festa-pill");
-  if (pill){ pill.hidden = !f; if (f){ pill.textContent = f.augurio; pill.style.setProperty("--festa", f.colore); } }
 }
 
 const qs = new URLSearchParams(location.search);
 const scelta = qs.get("festa");
 const oggi = Object.keys(FESTE).find(k => FESTE[k].quando(new Date())) || null;
 let attiva = scelta === "nessuna" ? null : (scelta && FESTE[scelta]) ? scelta : oggi;
-if (svg) applica(attiva);
+if (svg){
+  applica(attiva);
+  // ricalcola le posizioni quando i caratteri sono caricati e quando cambia la misura dello schermo
+  if (document.fonts) document.fonts.ready.then(() => applica(attiva));
+  let attesa; addEventListener("resize", () => { clearTimeout(attesa); attesa = setTimeout(() => applica(attiva), 250); });
+}
 
 // pulsanti di prova (solo nell'anteprima)
 if (svg && (document.documentElement.hasAttribute("data-demo") || qs.has("demo"))){

@@ -13,7 +13,7 @@ const giorni = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const tra = (d, da, a) => d >= da && d <= new Date(a.getFullYear(), a.getMonth(), a.getDate(), 23, 59);
 const fisso = (d, m1, g1, m2, g2) => tra(d, new Date(d.getFullYear(), m1-1, g1), new Date(d.getFullYear(), m2-1, g2));
 
-const CIELO_BASE = ["#26264A","#4E4170","#C9727A","#F2A37A","#F8C99A"];
+const CIELO_BASE = ["#25263A","#4A475E","#9C7E86","#CFA88E","#E6CBAE"];
 const FESTE = {
   natale:      { nome:"Natale",      augurio:"Buon Natale da Ylenia, Diego e tutto il C.I.O.", colore:"#C8202F",
                  cielo:["#16203F","#2E3D6E","#8E7AA6","#E3A6A0","#F6D6BE"], quando:d=>fisso(d,12,1,12,26) },
@@ -311,10 +311,10 @@ const LAMPIONI = (S, pende) => {
   const inv = svg.getScreenCTM().inverse();
   const vb = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(inv); return p; };
   const top = sel => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
-  const testata = top(".testata"), h1 = top(".titolo h1"), sp = top(".titolo p:not(.festa-pill)"), spia = top("#spia");
+  const testata = top(".testata"), h1 = top(".titolo h1"), sp = top(".titolo h1 + p"), spia = top("#spia"), fid = top(".titolo .fiducia");
   const visL = vb(0, 0).x + 26, visR = vb(innerWidth, 0).x - 26;
-  const testoDestra = vb(Math.max(h1 ? h1.right : 0, sp ? sp.right : 0, spia ? spia.right : 0) + 36, 0).x;
-  const sottoTesata = vb(0, testata.bottom + 34).y, sottoTesti = vb(0, (spia || sp).bottom).y;
+  const testoDestra = vb(Math.max(h1 ? h1.right : 0, sp ? sp.right : 0, spia ? spia.right : 0, fid ? fid.right : 0) + 36, 0).x;
+  const sottoTesata = vb(0, testata.bottom + 34).y, sottoTesti = vb(0, (fid || spia || sp).bottom).y;
   const tettoFurgone = S ? 672 : 598, base = 766;
   // 1) a destra del titolo
   // i due lampioni stanno al centro dello spazio libero, non contro il bordo
@@ -325,7 +325,7 @@ const LAMPIONI = (S, pende) => {
   // 2) sotto i testi, sopra il furgone
   [a, b] = centra(visL, visR, .86, 9999);
   const t = sottoTesti + 15, sag = 7;   // la pallina in cima al lampione sta 13 sopra "top"
-  if (b - a >= 200 && t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag};
+  if (b - a >= (S ? 150 : 200) && t + 48 + sag + pende <= tettoFurgone) return {a, b, base, top: t, sag};
   return null;
 };
 const lampione = (x, base, top) => `<g>
@@ -455,7 +455,10 @@ const fermate = svg ? [...svg.querySelectorAll("#cielo stop")] : [];
 function applica(id){
   seme = 7;
   const f = id && FESTE[id];
-  fermate.forEach((st, i) => st.setAttribute("stop-color", (f ? f.cielo : CIELO_BASE)[i]));
+  // i cieli delle feste restano, ma un po' smorzati per stare con i toni tenui dell'alba
+  const smorza = h => { const n = parseInt(h.slice(1), 16), g = [0x7A, 0x72, 0x80];
+    return "#" + [n >> 16, (n >> 8) & 255, n & 255].map((c, i) => Math.round(c*.78 + g[i]*.22).toString(16).padStart(2, "0")).join(""); };
+  fermate.forEach((st, i) => st.setAttribute("stop-color", f ? smorza(f.cielo[i]) : CIELO_BASE[i]));
   const sole = svg && svg.querySelector(".sole");
   if (sole) sole.style.display = id === "halloween" ? "none" : "";
   // prima l'augurio (cambia l'altezza dei testi), poi le decorazioni che si misurano sui testi

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="vendor/fonts.css?v=202612161221">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161241">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
@@ -310,6 +310,24 @@ footer a[data-preferenze]{cursor:pointer}
 }
 @media (min-width:901px){.schede{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+/* «Alba più adulta» (scelta da Andrea il 16/12): toni tenui, grana da stampa, poco movimento */
+.occhiello{font:600 13px "Instrument Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--pesca);margin-bottom:14px}
+.fiducia{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,246,238,.22);font-size:15px;color:rgba(255,246,238,.82);width:max-content;max-width:100%}
+.fiducia b{color:#fff;font-weight:600}
+.alba .fiducia{text-shadow:none;background:rgba(20,15,40,.42);border-top:0;padding:8px 16px;border-radius:14px;margin-top:12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.stella{animation:none!important;opacity:.45}
+.sole{animation:sorge 9s cubic-bezier(.2,.7,.3,1) both}
+#cassette{filter:saturate(.7) brightness(.96)}
+#camion{filter:saturate(.8)}
+.titolo{padding-top:4vh}
+.titolo h1{font-size:clamp(42px,4.9vw,74px);max-width:13em}
+.titolo h1 i{color:#E8C9A4}
+.titolo>p:not(.festa-pill):not(.occhiello):not(.spia){max-width:34em}
+/* la scena non deve diventare più larga che alta del necessario: altrimenti il cielo si taglia e le decorazioni salgono sul menu */
+@media (min-width:901px){.alba{min-height:max(min(92vh,860px),min(55vw,1060px))}}
+@media (max-width:900px){.alba{min-height:1280px}}
+@media (max-width:560px){.fiducia{gap:4px 16px;font-size:14px;margin-top:12px}.fiducia .esteso{display:none}.occhiello{font-size:12px;letter-spacing:.1em}}
 </style>
 </head>
 <body>
@@ -317,8 +335,8 @@ footer a[data-preferenze]{cursor:pointer}
 <header class="alba">
   <svg class="scena" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26264A"/><stop offset=".42" stop-color="#4E4170"/><stop offset=".68" stop-color="#C9727A"/><stop offset=".84" stop-color="#F2A37A"/><stop offset="1" stop-color="#F8C99A"/></linearGradient>
-      <radialGradient id="alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25263A"/><stop offset=".42" stop-color="#4A475E"/><stop offset=".68" stop-color="#9C7E86"/><stop offset=".84" stop-color="#CFA88E"/><stop offset="1" stop-color="#E6CBAE"/></linearGradient>
+      <radialGradient id="alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E2BF" stop-opacity=".6"/><stop offset="1" stop-color="#F6E2BF" stop-opacity="0"/></radialGradient>
       <linearGradient id="furgone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BFD0"/><stop offset=".85" stop-color="#F4ECE6"/><stop offset="1" stop-color="#FFE7C8"/></linearGradient>
       <linearGradient id="carrozzeria" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1E2"/><stop offset=".4" stop-color="#ECE2EA"/><stop offset="1" stop-color="#A99DB8"/></linearGradient>
       <linearGradient id="tetto" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7CC"/><stop offset="1" stop-color="#CFC4D8"/></linearGradient>
@@ -330,20 +348,18 @@ footer a[data-preferenze]{cursor:pointer}
       <radialGradient id="g-mela" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#FF9A80"/><stop offset=".45" stop-color="#D7321F"/><stop offset="1" stop-color="#6E120A"/></radialGradient>
       <radialGradient id="g-limone" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#FFF4B0"/><stop offset=".5" stop-color="#F4CC2C"/><stop offset="1" stop-color="#A9780A"/></radialGradient>
       <linearGradient id="doga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9995A"/><stop offset="1" stop-color="#A0612C"/></linearGradient>
+      <filter id="grana" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .12  0 0 0 .55 0"/></filter>
     </defs>
     <rect width="1440" height="860" fill="url(#cielo)"/>
     <g id="stelle"></g>
-    <g class="sole"><circle cx="770" cy="610" r="300" fill="url(#alone)"/><circle cx="770" cy="610" r="88" fill="#FFF0C8"/><circle cx="770" cy="610" r="88" fill="none" stroke="#FFE3A8" stroke-width="6" opacity=".7"/></g>
-    <g class="nuvole" fill="#F2A9A0" opacity=".55">
+    <g class="sole"><circle cx="770" cy="610" r="300" fill="url(#alone)"/><circle cx="770" cy="610" r="88" fill="#F7E8CC"/><circle cx="770" cy="610" r="88" fill="none" stroke="#FFE3A8" stroke-width="6" opacity=".7"/></g>
+    <g fill="#D9BBB2" opacity=".32">
       <path d="M140 470 q20 -26 52 -14 q18 -24 50 -8 q30 -6 36 22 H140Z"/>
       <path d="M980 430 q16 -22 44 -12 q16 -20 44 -6 q26 -4 30 18 H980Z"/>
       <path d="M1180 520 q22 -28 56 -16 q20 -26 54 -8 q32 -6 38 24 H1180Z" opacity=".7"/>
     </g>
-    <g class="uccelli" fill="none" stroke="#3A2F55" stroke-width="2.2" stroke-linecap="round">
-      <path d="M760 360 q7 -7 14 0 q7 -7 14 0"/><path d="M800 338 q6 -6 12 0 q6 -6 12 0"/><path d="M786 384 q5 -5 10 0 q5 -5 10 0"/>
-    </g>
     <!-- Roma lontana: cupola di San Pietro, palazzi, pini -->
-    <g fill="#B77484" opacity=".85">
+    <g fill="#8F7F8C" opacity=".85">
       <rect x="0" y="690" width="1440" height="170"/>
       <path d="M60 690 V650 H120 V630 H170 V690Z M200 690 V640 H260 V690Z M600 690 V655 H660 V640 H720 V690Z M760 690 V660 H830 V690Z M1260 690 V645 H1320 V630 H1380 V690Z"/>
       <path d="M330 690 V610 H350 V590 H470 V610 H490 V690Z"/>
@@ -351,18 +367,18 @@ footer a[data-preferenze]{cursor:pointer}
       <rect x="402" y="462" width="16" height="28"/><path d="M398 464 Q410 446 422 464Z"/><rect x="408" y="436" width="4" height="12"/>
       <rect x="300" y="640" width="30" height="50"/><rect x="490" y="640" width="30" height="50"/>
     </g>
-    <g fill="#9C5E73">
+    <g fill="#766775">
       <path d="M540 690 V640 h4 V690Z"/><ellipse cx="542" cy="630" rx="46" ry="14"/>
       <path d="M574 690 V650 h4 V690Z"/><ellipse cx="576" cy="642" rx="34" ry="11"/>
       <path d="M880 690 V632 h5 V690Z"/><ellipse cx="882" cy="622" rx="54" ry="16"/>
       <path d="M190 690 V636 h4 V690Z"/><ellipse cx="192" cy="628" rx="40" ry="12"/>
     </g>
     <!-- mercato: capannoni con tetti a dente di sega -->
-    <g fill="#6B4466">
+    <g fill="#57495A">
       <path d="M560 760 V700 L620 672 V700 L680 672 V700 L740 672 V700 L800 672 V700 L860 672 V700 L920 672 V700 L980 672 V760Z"/>
       <rect x="560" y="700" width="420" height="60"/>
     </g>
-    <g fill="#4E3352"><rect x="590" y="718" width="70" height="42"/><rect x="690" y="718" width="70" height="42"/><rect x="790" y="718" width="70" height="42"/><rect x="890" y="718" width="70" height="42"/></g>
+    <g fill="#443848"><rect x="590" y="718" width="70" height="42"/><rect x="690" y="718" width="70" height="42"/><rect x="790" y="718" width="70" height="42"/><rect x="890" y="718" width="70" height="42"/></g>
     <g fill="#FFD9A0" opacity=".8"><rect x="600" y="726" width="50" height="6"/><rect x="700" y="726" width="50" height="6"/></g>
     <g id="festa-dietro"></g>
     <!-- terreno -->
@@ -407,6 +423,7 @@ footer a[data-preferenze]{cursor:pointer}
     <!-- cassette: disegnate dallo script in fondo alla pagina -->
     <g id="cassette"></g>
     <g id="festa-davanti"></g>
+    <rect class="grana" width="1440" height="860" filter="url(#grana)" opacity=".35" style="mix-blend-mode:multiply;pointer-events:none"/>
   </svg>
 
   <div class="testata">
@@ -416,6 +433,7 @@ footer a[data-preferenze]{cursor:pointer}
   </div>
   <div class="titolo">
     <p class="festa-pill" id="festa-pill" hidden></p>
+    <p class="occhiello">Ingrosso ortofrutta · Roma</p>
     <h1>Quando Roma si sveglia, la frutta <i>migliore</i> l'abbiamo già scelta.</h1>
     <p>Siamo un ingrosso di famiglia, alla seconda generazione. Ogni mattina selezioniamo il meglio del mercato e lo portiamo nel vostro negozio, gratis.</p>
     <div class="azioni">
@@ -423,6 +441,7 @@ footer a[data-preferenze]{cursor:pointer}
       <a class="btn wa" href="#" data-wa>WhatsApp</a>
     </div>
     <p class="spia" id="spia"></p>
+    <ul class="fiducia"><li><b>Consegna gratuita</b><span class="esteso"> in 10 zone di Roma</span></li><li><b>★ 5,0</b> su Google<span class="esteso"> · 22 recensioni</span></li></ul>
   </div>
 </header>
 
@@ -552,11 +571,11 @@ footer a[data-preferenze]{cursor:pointer}
 </div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="vendor/leaflet.js?v=202612161221"></script>
-<script src="js/prodotti.js?v=202612161221"></script>
-<script src="js/comune.js?v=202612161221"></script>
-<script src="js/listino.js?v=202612161221"></script>
-<script src="js/festa.js?v=202612161221"></script>
+<script src="vendor/leaflet.js?v=202612161241"></script>
+<script src="js/prodotti.js?v=202612161241"></script>
+<script src="js/comune.js?v=202612161241"></script>
+<script src="js/listino.js?v=202612161241"></script>
+<script src="js/festa.js?v=202612161241"></script>
 <script>{
   const t = document.querySelector(".testata"), b = t.querySelector(".menu-btn");
   b.addEventListener("click", () => { const a = t.classList.toggle("aperta"); b.setAttribute("aria-expanded", a); });

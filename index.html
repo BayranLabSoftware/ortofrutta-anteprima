@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Ingrosso di frutta e verdura a Roma, a conduzione familiare. Consegna gratuita in 10 zone della città.">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="vendor/fonts.css?v=202612161216">
+<link rel="stylesheet" href="vendor/fonts.css?v=202612161220">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--notte:#26264A;--prugna:#3A2F55;--rosa:#E98A6B;--pesca:#F8C99A;--crema:#FFF6EE;--ink:#2A2545;--soft:#6A6380;--pomodoro:#E0452B;--verde:#2F6B3B;--linea:#EBDDD0}
@@ -155,6 +155,21 @@ nav a:hover{opacity:1}
 .esito.no{color:var(--pomodoro)}
 @media (max-width:900px){.contatti .in{grid-template-columns:1fr}}
 @media (max-width:560px){.campi{grid-template-columns:1fr}.recapiti li{grid-template-columns:96px 1fr}.invio .btn{width:100%}}
+.storia p.lead2{opacity:.8;margin:-14px 0 28px}
+.testa .motto{color:var(--ink);font-weight:600}
+.marchi-testo{margin-top:64px;max-width:720px}
+.marchi-testo h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1}
+.marchi-testo h3 i{color:var(--pomodoro)}
+.marchi-testo p{color:var(--soft);margin-top:10px}
+.marchi-testo+.loghi{margin-top:26px}
+.loghi{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.riferimento{margin-top:28px;max-width:760px;color:var(--soft)}
+.riferimento b{color:var(--ink)}
+footer .social{margin-top:14px}
+footer .social a{display:inline-flex;align-items:center;gap:6px;margin-left:6px;color:var(--crema);font-weight:600}
+footer .social svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:900px){.loghi{grid-template-columns:repeat(4,minmax(0,1fr))!important}.marchi-testo{margin-top:40px}}
+@media (max-width:560px){.storia p.lead2{margin:-8px 0 18px;font-size:15px}.marchi-testo{margin-top:30px}.marchi-testo p,.riferimento{font-size:15px}}
 footer{background:var(--notte);color:var(--crema)}
 footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
 footer h4{font-weight:700;font-size:15px;color:var(--pesca);margin-bottom:8px}
@@ -432,7 +447,8 @@ footer a[data-preferenze]{cursor:pointer}
 <section class="band storia" id="storia"><div class="in">
   <div>
     <h2>Dal padre <i>ai figli</i></h2>
-    <p class="lead">Siamo Ylenia e Diego. Portiamo avanti il lavoro che ha iniziato nostro padre, con la stessa passione e la stessa attenzione alla merce.</p>
+    <p class="lead">Siamo Ylenia e Diego, la seconda generazione del C.I.O. Portiamo avanti il lavoro iniziato da nostro padre con la stessa passione, dedizione e professionalità, sperando di renderlo fiero e orgoglioso di noi.</p>
+    <p class="lead2">I nostri clienti non sono soltanto clienti: sono persone a cui cerchiamo di offrire sempre il meglio di quello che offre il mercato.</p>
     <ol class="tempi">
       <li><small>Anno da inserire</small><b>L'inizio</b><p>Nostro padre apre il Centro Ingrosso Ortofrutta.</p></li>
       <li><small>Anno da inserire</small><b>La seconda generazione</b><p>Ylenia e Diego prendono le redini dell'azienda.</p></li>
@@ -440,10 +456,10 @@ footer a[data-preferenze]{cursor:pointer}
     </ol>
   </div>
   <div class="coppia">
-    <figure><img src="img/ylenia.jpg" alt="Ylenia Venditti"><figcaption>Ylenia Venditti<span>Amministrazione</span></figcaption></figure>
-    <figure><img src="img/diego.jpg" alt="Diego Venditti"><figcaption>Diego Venditti<span>Merce e clienti</span></figcaption></figure>
+    <figure><img src="img/ylenia.jpg" alt="Ylenia Venditti"><figcaption>Ylenia Venditti<span>Responsabile amministrativa</span></figcaption></figure>
+    <figure><img src="img/diego.jpg" alt="Diego Venditti"><figcaption>Diego Venditti<span>Responsabile selezione merci e gestione contatto clienti</span></figcaption></figure>
   </div>
-  <p class="frase">«Dal lavoro dei nostri clienti, unito al nostro, dipende la gioia delle persone a tavola.»</p>
+  <p class="frase">«Sappiamo che dal lavoro dei nostri clienti, unito al nostro, dipende la gioia delle persone a tavola.»</p>
 </div></section>
 
 <section class="band recensioni" id="recensioni"><div class="in">
@@ -464,9 +480,14 @@ footer a[data-preferenze]{cursor:pointer}
 </div></section>
 
 <section class="band" id="listino"><div class="in">
-  <div class="testa"><h2>Il listino delle stagioni</h2><p>Cosa trovate da noi nei diversi periodi dell'anno, oltre ai grandi marchi. Per la merce di oggi, chiamateci.</p></div>
+  <div class="testa"><h2>Il listino delle stagioni</h2><p><b class="motto">Prodotti belli alla vista e gustosi al palato.</b> Cosa trovate da noi nei diversi periodi dell'anno. Per la merce di oggi, chiamateci.</p></div>
   <div class="listino" id="listino-box"></div>
-  <div class="loghi"><div><img src="img/marchio-melinda.png" alt="Melinda"></div><div><img src="img/marchio-zespri.jpg" alt="Zespri"></div><div><img src="img/marchio-chiquita.png" alt="Chiquita"></div><div><img src="img/marchio-forcina.png" alt="La Timida"></div><div><img src="img/marchio-noceto.png" alt="Il Noceto"></div><div><img src="img/marchio-ilpo.png" alt="ILPO"></div><div><img src="img/marchio-sole.png" alt="Sole di Sicilia"></div></div>
+  <div class="marchi-testo">
+    <h3>Le grandi firme <i>e i sapori di una volta</i></h3>
+    <p>Crediamo nella riscoperta dei sapori di una volta: per questo diamo particolare attenzione ai prodotti locali e alle grandi firme dell'ortofrutta italiana e internazionale.</p>
+  </div>
+  <div class="loghi"><div><img src="img/marchio-melinda.png" alt="Melinda"></div><div><img src="img/marchio-opera.png" alt="Opera"></div><div><img src="img/marchio-zespri.jpg" alt="Zespri"></div><div><img src="img/marchio-chiquita.png" alt="Chiquita"></div><div><img src="img/marchio-melapiu.png" alt="MelaPiù"></div><div><img src="img/marchio-marlene.svg" alt="Marlene"></div><div><img src="img/marchio-philibon.png" alt="Philibon"></div><div><img src="img/marchio-delmonte.svg" alt="Del Monte"></div><div><img src="img/marchio-forcina.png" alt="La Timida"></div><div><img src="img/marchio-noceto.png" alt="Il Noceto"></div><div><img src="img/marchio-ilpo.png" alt="ILPO"></div><div><img src="img/marchio-sole.png" alt="Sole di Sicilia"></div></div>
+  <p class="riferimento">Siamo un punto di riferimento per le attività al dettaglio della capitale: la realtà ideale per chi cerca un prodotto che faccia la differenza sulla tavola e nel palato dei propri clienti. <b>Qualità, gusto e professionalità.</b></p>
 </div></section>
 
 <section class="band consegna" id="consegna" style="padding-top:0"><div class="in">
@@ -492,6 +513,7 @@ footer a[data-preferenze]{cursor:pointer}
     <p>Volete diventare clienti, chiedere un prezzo o un prodotto che non trovate nel listino? Lasciateci un messaggio: vi rispondiamo entro il giorno lavorativo successivo.</p>
     <ul class="recapiti">
       <li><b>Telefono</b><a href="tel:+390661521522">06 6152 1522</a></li>
+      <li><b>Fax</b><span>06 6152 9675</span></li>
       <li><b>Email</b><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></li>
       <li><b>Ufficio</b><span>Lunedì – sabato, 7:00 – 15:00</span></li>
       <li><b>Magazzino</b><span>Via dei Casali di Acquafredda 21, Roma</span></li>
@@ -520,7 +542,7 @@ footer a[data-preferenze]{cursor:pointer}
 <footer class="band" id="piede"><div class="in">
   <div><a class="logo" href="#"><span class="tondo"><img src="img/logo.png" alt=""></span><span><b>C.I.O.</b><small>Centro Ingrosso Ortofrutta · Roma</small></span></a></div>
   <div><h4>Dove siamo</h4><p>Via dei Casali di Acquafredda 21<br>00166 Roma<br><a href="https://maps.app.goo.gl/NdhNn3TkpERt9hfc7">Apri la mappa</a></p></div>
-  <div><h4>Ufficio</h4><p>Lunedì – sabato, 7:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a><br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p></div>
+  <div><h4>Ufficio</h4><p>Lunedì – sabato, 7:00 – 15:00<br><a href="tel:+390661521522">06 6152 1522</a> · Fax 06 6152 9675<br><a href="mailto:info@ortofruttaroma.it">info@ortofruttaroma.it</a></p><p class="social">Seguiteci su <a href="https://www.facebook.com/CioCentroIngrossoOrtofrutta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>Facebook</a></p></div>
   <div class="fondo"><span>© 2026 C.I.O. Centro Ingrosso Ortofrutta di Diego Venditti · P.IVA 12160881004</span><span>Privacy · <a href="cookie.html">Cookie</a> · <a href="#" data-preferenze>Preferenze</a> · <span title="Agretti: foto di Josef Schlaghecken, CC BY-SA 4.0, via Wikimedia Commons. Altre foto: Unsplash, Pexels, archivio C.I.O.">Crediti foto</span></span></div>
 </div></footer>
 
@@ -530,11 +552,11 @@ footer a[data-preferenze]{cursor:pointer}
 </div>
 <div class="barra"><a class="btn scuro" href="tel:+390661521522">Chiama</a><a class="btn wa" href="#" data-wa>WhatsApp</a></div>
 
-<script src="vendor/leaflet.js?v=202612161216"></script>
-<script src="js/prodotti.js?v=202612161216"></script>
-<script src="js/comune.js?v=202612161216"></script>
-<script src="js/listino.js?v=202612161216"></script>
-<script src="js/festa.js?v=202612161216"></script>
+<script src="vendor/leaflet.js?v=202612161220"></script>
+<script src="js/prodotti.js?v=202612161220"></script>
+<script src="js/comune.js?v=202612161220"></script>
+<script src="js/listino.js?v=202612161220"></script>
+<script src="js/festa.js?v=202612161220"></script>
 <script>{
   const t = document.querySelector(".testata"), b = t.querySelector(".menu-btn");
   b.addEventListener("click", () => { const a = t.classList.toggle("aperta"); b.setAttribute("aria-expanded", a); });
